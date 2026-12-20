@@ -894,6 +894,12 @@ button { font: inherit; color: inherit; }
   .ch-btn { gap: 6px; padding: 10px 8px 9px; letter-spacing: 0.06em; }
 }
 @media (max-width: 760px) {
+  /* buttons slide away while scrolling down (see main.js) */
+  .tv { overflow: hidden; }
+  .panel { transition: margin-bottom 0.3s ease; }
+  .tv.panel-hidden .panel { margin-bottom: calc(-1 * var(--panel-h, 120px)); }
+  .pets { transition: opacity 0.2s; }
+  .tv.panel-hidden .pets { opacity: 0; pointer-events: none; }
   .pet { width: 36px; height: 36px; }
   .pet.cat { left: 6px; }
   .pet.dog { right: 14px; }

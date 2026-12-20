@@ -53,6 +53,40 @@ $('#brand-name').textContent = profile.brand;
 music.mountButton($('#music-btn'));
 mountPets($('.panel'));
 
+/* ---------- phones: buttons slide away while scrolling down ---------- */
+
+const panel = $('.panel');
+const phone = matchMedia('(max-width: 760px)');
+let lastY = 0;
+let travel = 0; // how far the page has moved in the current direction
+
+function showPanel(show = true) {
+  if (!show) tv.style.setProperty('--panel-h', `${panel.offsetHeight}px`);
+  tv.classList.toggle('panel-hidden', !show);
+}
+
+content.addEventListener(
+  'scroll',
+  () => {
+    const y = content.scrollTop;
+    const dy = y - lastY;
+    lastY = y;
+    if (!phone.matches) return;
+    if (y < 24) {
+      travel = 0;
+      return showPanel();
+    }
+    // hiding the panel makes the screen taller, which nudges the page up at the very bottom: ignore that
+    const atBottom = y >= content.scrollHeight - content.clientHeight - 2;
+    if (dy < 0 && atBottom) return;
+    travel = Math.sign(dy) === Math.sign(travel) ? travel + dy : dy;
+    if (travel > 16) showPanel(false);
+    else if (travel < -10) showPanel();
+  },
+  { passive: true }
+);
+phone.addEventListener('change', () => showPanel());
+
 keypad.innerHTML =
   '<div class="keypad-title">CHANNEL</div>' +
   ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'CLR', '0', 'OK']
@@ -132,6 +166,7 @@ function render(v, { animate = false } = {}) {
   content.innerHTML = out.html;
   backdrop.innerHTML = out.backdrop;
   content.scrollTop = 0;
+  showPanel();
   content.setAttribute('aria-label', v.room === 'gate' ? gate.title : v.ch ? v.ch.label : 'No signal');
   screen.classList.toggle('vhs', Boolean(out.vhs));
 
@@ -304,6 +339,7 @@ content.addEventListener('submit', (e) => {
 /* ---------- typing a channel number ---------- */
 
 function openKeypad() {
+  showPanel();
   keypad.hidden = false;
   chDisplay.setAttribute('aria-expanded', 'true');
 }
