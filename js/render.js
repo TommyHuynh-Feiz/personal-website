@@ -148,7 +148,7 @@ const pages = {
         <section class="box wide">
           <h2 class="box-h">NOW PLAYING</h2>
           ${PLAYER('player mini')}
-          <p class="box-foot">Music starts off. Press ▶ or the ♪ button to turn it on.</p>
+          <p class="box-foot">Music starts off. Press ▶ or the ♪ button to turn it on. It plays through Spotify: log in to Spotify to hear the full song.</p>
         </section>
       </div>
       <p class="tip">Tip: type a channel number on your keyboard to tune in</p>

@@ -2,6 +2,7 @@
 // The main channels and the Dark Hour each have their own playlist (`music` in content.js).
 // Music is off until the visitor presses play (the ♪ button or the player). The site remembers that choice.
 import { music as playlists } from './content.js';
+import { playSpotify } from './spotify.js';
 
 const ON_KEY = 'tv-music-on'; // set when the visitor turns music on
 const VOLUME = 0.3; // overall loudness, 0 to 1
@@ -22,7 +23,7 @@ const trackNow = () => current?.track ?? list()[index[area] % Math.max(1, list()
 export function getState() {
   return {
     enabled,
-    playing: Boolean(current),
+    playing: Boolean(current) && !current.paused?.(),
     track: trackNow(),
     position: current ? current.position() : 0,
     duration: current ? current.duration() : 0,
@@ -65,8 +66,13 @@ function ensureContext() {
 function startTrack() {
   const tracks = list();
   if (!tracks.length) return;
-  ensureContext();
   const track = tracks[index[area] % tracks.length];
+  if (track.spotify) {
+    const player = playSpotify(track, { onEnd: () => current?.track === track && next(), onChange: emit });
+    current = { track, ...player };
+    return emit();
+  }
+  ensureContext();
   const out = ctx.createGain();
   out.gain.setValueAtTime(0.0001, ctx.currentTime);
   out.gain.exponentialRampToValueAtTime(1, ctx.currentTime + 1.5);
@@ -80,6 +86,11 @@ function stopTrack(fade = 0.6) {
   if (!current) return;
   const c = current;
   current = null;
+  if (!c.out) {
+    // Spotify: just pause it
+    c.stop();
+    return emit();
+  }
   const t = ctx.currentTime;
   c.out.gain.cancelScheduledValues(t);
   c.out.gain.setValueAtTime(c.out.gain.value, t);
@@ -105,7 +116,10 @@ export function stop() {
   emit();
 }
 
-export const toggle = () => (current ? stop() : play());
+export const toggle = () => {
+  if (current?.paused?.()) return current.resume(); // a Spotify song that was paused in its own player
+  return current ? stop() : play();
+};
 
 function skip(dir) {
   const n = list().length;

@@ -836,6 +836,27 @@ button { font: inherit; color: inherit; }
   .panel { grid-template-columns: 1fr auto; grid-template-areas: "channels controls"; }
   .brand { display: none; }
 }
+/* ================= Spotify picture-in-picture (shows while a Spotify song plays) ================= */
+.pip {
+  position: absolute;
+  right: 22px;
+  bottom: 58px;
+  z-index: 4;
+  width: min(340px, calc(100% - 44px));
+  padding: 6px 6px 4px;
+  border: 2px solid var(--white);
+  background: var(--black);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.6);
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 12px;
+  transition: opacity 0.25s, translate 0.25s, visibility 0s 0.25s;
+}
+.tv.pip-on .pip { visibility: visible; opacity: 1; translate: 0 0; transition: opacity 0.25s, translate 0.25s; }
+.pip-tag { display: block; margin: 0 0 5px 2px; font-family: var(--pixel); font-size: 16px; line-height: 1; letter-spacing: 0.14em; color: var(--yellow); }
+.pip-frame iframe { display: block; border: 0; border-radius: 12px; }
+.tv.pip-on .content { padding-bottom: 190px; }
+
 /* ================= pixel pets on top of the button panel ================= */
 .pets { position: absolute; top: 0; left: 0; right: 0; height: 0; z-index: 8; pointer-events: none; }
 .pet {
@@ -894,6 +915,7 @@ button { font: inherit; color: inherit; }
   .ch-btn { gap: 6px; padding: 10px 8px 9px; letter-spacing: 0.06em; }
 }
 @media (max-width: 760px) {
+  .pip { right: 10px; bottom: 44px; width: calc(100% - 20px); }
   /* buttons slide away while scrolling down (see main.js) */
   .tv { overflow: hidden; }
   .panel { transition: margin-bottom 0.3s ease; }

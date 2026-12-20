@@ -116,23 +116,25 @@ export const channels = [
     ],
     how: [
       'Every button is a channel. You can also type a channel number on your keyboard.',
-      'The ♪ button turns the music on or off. The jazz is made live by the page itself, not a recording.',
+      'The ♪ button turns the music on or off. Songs play through Spotify; log in to Spotify in your browser to hear them in full.',
       "Not every channel has a button. If you know me well enough, you might find one.",
     ],
     builtWith: [
       'Plain HTML, CSS and JavaScript, no frameworks',
-      'Music made with the Web Audio API',
+      'Music from Spotify (embedded player), plus jazz made live with the Web Audio API',
       'Hosted on GitHub Pages, domain from Porkbun',
       'Built with help from Claude, an AI assistant',
     ],
     credits: [
       'Fonts: VT323 and IBM Plex Mono, from Google Fonts',
       'Colors inspired by Persona 5 Royal',
+      'Song: Beneath the Mask by Lyn and ATLUS Sound Team (Persona 5), played through Spotify',
       'Home page idea inspired by <a href="https://mistakemp4.neocities.org/" target="_blank" rel="noopener">mistakemp4</a>',
       'Album, game and movie pictures belong to their owners',
     ],
     // Newest first
     updates: [
+      { date: 'DEC 20, 2026', text: 'Music now plays Beneath the Mask from Spotify. Pixel cat and dog moved in.' },
       { date: 'DEC 20, 2026', text: 'New dashboard Home and this About Site channel.' },
       { date: 'DEC 20, 2026', text: 'Went live at tommyhuynhnet.com.' },
       { date: 'DEC 19, 2026', text: 'Built the TV: channels, blog, resume and a hidden channel.' },
@@ -232,6 +234,10 @@ export const privateRoom = {
 // To add your own: put an mp3 in a `music` folder and add { title: '...', artist: '...', src: 'music/file.mp3' }.
 // Only add music you have the rights to share: a public site that plays other people's songs can be taken down.
 export const music = {
-  main: [{ title: 'Channel One', artist: 'Jazz', builtIn: 'main' }],
+  // `spotify` songs play through Spotify's player (visitors logged in to Spotify hear the full song).
+  main: [
+    { title: 'Beneath the Mask', artist: 'Lyn · ATLUS Sound Team', spotify: 'spotify:track:5XLXrm5JVMdOus1fWmTOFw' },
+    { title: 'Channel One', artist: 'Jazz', builtIn: 'main' },
+  ],
   darkHour: [{ title: 'Welcome Home', artist: 'Jazz', builtIn: 'darkHour' }],
 };
