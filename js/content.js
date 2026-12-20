@@ -17,6 +17,17 @@ export const channels = [
     title: 'Hello World',
     intro: "Hi! I'm Tommy, a 4th-year Software Engineering student at Kennesaw State University (KSU), passionate about technology, software development, and artificial intelligence.",
     facts: ['📍 United States', '🎓 Kennesaw State University', '💼 Open to internships'],
+    // The "Right now" box. Change these whenever things change, and update the date.
+    now: {
+      updated: 'December 2026',
+      items: [
+        { label: 'JOB', text: 'Software Engineering student at KSU, looking for an internship' },
+        { label: 'PROJECT', text: 'This website: a retro TV you can flip through' },
+        { label: 'READING', text: 'Description' },
+      ],
+    },
+    // Which Contact links show in the "Find me" box (by icon name)
+    findMe: ['github', 'linkedin', 'email'],
   },
   {
     num: 2,
@@ -93,6 +104,40 @@ export const channels = [
       { label: 'GITHUB', icon: 'github', value: 'github.com/TommyHuynh-Feiz', href: 'https://github.com/TommyHuynh-Feiz' },
       { label: 'FACEBOOK', icon: 'facebook', value: 'facebook.com/tommy.ngo.710', href: 'https://www.facebook.com/tommy.ngo.710' },
       { label: 'INSTAGRAM', icon: 'instagram', value: 'instagram.com/feiz.tom.h', href: 'https://www.instagram.com/feiz.tom.h/' },
+    ],
+  },
+  {
+    num: 6,
+    id: 'about',
+    type: 'about',
+    label: 'About Site',
+    title: 'About This Site',
+    subtitle: 'How and why this TV exists.',
+    why: [
+      'I started this site in December 2026. I wanted one place that works as my resume and also as my own little playground on the internet, so I made it look like an old TV you can flip through.',
+    ],
+    how: [
+      'Every button is a channel. You can also type a channel number on your keyboard.',
+      'The ♪ button turns the music on or off. The jazz is made live by the page itself, not a recording.',
+      "Not every channel has a button. If you know me well enough, you might find one.",
+    ],
+    builtWith: [
+      'Plain HTML, CSS and JavaScript, no frameworks',
+      'Music made with the Web Audio API',
+      'Hosted on GitHub Pages, domain from Porkbun',
+      'Built with help from Claude, an AI assistant',
+    ],
+    credits: [
+      'Fonts: VT323 and IBM Plex Mono, from Google Fonts',
+      'Colors inspired by Persona 5 Royal',
+      'Home page idea inspired by <a href="https://mistakemp4.neocities.org/" target="_blank" rel="noopener">mistakemp4</a>',
+      'Album, game and movie pictures belong to their owners',
+    ],
+    // Newest first
+    updates: [
+      { date: 'DEC 20, 2026', text: 'New dashboard Home and this About Site channel.' },
+      { date: 'DEC 20, 2026', text: 'Went live at tommyhuynhnet.com.' },
+      { date: 'DEC 19, 2026', text: 'Built the TV: channels, blog, resume and a hidden channel.' },
     ],
   },
 ];

@@ -1,6 +1,8 @@
 // Turns the data in content.js into the HTML shown on each channel.
 // Text comes from your own content.js, so it may contain HTML.
 
+import { channels } from './content.js';
+
 export const pad = (n) => String(n).padStart(2, '0');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const ext = (href) => (/^https?:/.test(href || '') ? ' target="_blank" rel="noopener"' : '');
@@ -77,6 +79,24 @@ const postPage = (ch, p) => `
     <div class="post-body">${list(p.body, (para) => `<p>${para}</p>`)}</div>
   </div>`;
 
+// The music player card (Dark Hour home and the NOW PLAYING box on Home)
+const PLAYER = (cls) => `
+  <div class="${cls}" data-player>
+    <div class="disc" aria-hidden="true"></div>
+    <div class="player-info">
+      <p class="np-label">NOW PLAYING</p>
+      <p class="np-title" data-title>&nbsp;</p>
+      <p class="np-artist" data-artist>&nbsp;</p>
+      <div class="np-bar"><span data-progress></span></div>
+      <div class="np-time"><span data-elapsed>0:00</span><span data-duration>0:00</span></div>
+      <div class="np-controls">
+        <button type="button" class="np-btn" data-act="prev" aria-label="Previous song">${ICON.prev}</button>
+        <button type="button" class="np-btn np-play" data-act="toggle" data-music-toggle aria-label="Play">${ICON.play}${ICON.pause}</button>
+        <button type="button" class="np-btn" data-act="next" aria-label="Next song">${ICON.next}</button>
+      </div>
+    </div>
+  </div>`;
+
 const pages = {
   artists: (ch) =>
     mediaPage(ch, (a) =>
@@ -92,17 +112,76 @@ const pages = {
       media(m, '2 / 3', '🎬', `${m.name}${m.year ? ` <span class="year">(${m.year})</span>` : ''}`, stars(m.rating))
     ),
 
-  home: (ch, profile) => `
+  home: (ch) => {
+    const blog = channels.find((c) => c.id === 'blog');
+    const latest = blog?.posts.find((p) => p.body?.length);
+    const contact = channels.find((c) => c.id === 'contact');
+    const links = (ch.findMe || []).map((icon) => contact?.links.find((l) => l.icon === icon)).filter(Boolean);
+    return `
     <div class="page home">
-      <p class="kicker">${ch.kicker}</p>
-      <h1 class="title big">${ch.title}</h1>
-      <p class="lead">${ch.intro}</p>
-      <ul class="facts">${list(ch.facts, (f) => `<li>${f}</li>`)}</ul>
-      <div class="actions">
-        <button class="btn" type="button" data-goto="resume">▶ Watch my resume</button>
-        <button class="btn ghost" type="button" data-goto="projects">See projects</button>
+      <section class="hero">
+        <p class="kicker">${ch.kicker}</p>
+        <h1 class="title big">${ch.title}</h1>
+        <p class="lead">${ch.intro}</p>
+        <ul class="facts">${list(ch.facts, (f) => `<li>${f}</li>`)}</ul>
+        <div class="actions">
+          <button class="btn" type="button" data-goto="resume">▶ Watch my resume</button>
+          <button class="btn ghost" type="button" data-goto="projects">See projects</button>
+        </div>
+      </section>
+      <div class="dash">
+        ${ch.now ? `<section class="box">
+          <h2 class="box-h">RIGHT NOW</h2>
+          <dl class="now">${list(ch.now.items, (n) => `<div><dt>${n.label}</dt><dd>${n.text}</dd></div>`)}</dl>
+          <p class="box-foot">Last updated ${ch.now.updated}</p>
+        </section>` : ''}
+        ${latest ? `<section class="box">
+          <h2 class="box-h">LATEST POST</h2>
+          <a class="latest" href="#blog/${postSlug(latest)}" data-goto="blog" data-open="${postSlug(latest)}">
+            <time>${latest.date}</time>
+            <h3>${latest.title || latest.date}</h3>
+            <span class="more">Read it ▶</span>
+          </a>
+          <button class="box-link" type="button" data-goto="blog">All posts ▶</button>
+        </section>` : ''}
+        <section class="box">
+          <h2 class="box-h">NOW PLAYING</h2>
+          ${PLAYER('player mini')}
+          <p class="box-foot">Music starts off. Press ▶ or the ♪ button to turn it on.</p>
+        </section>
+        ${links.length ? `<section class="box">
+          <h2 class="box-h">FIND ME</h2>
+          <div class="find">${list(
+            links,
+            (l) => `<a class="find-row" href="${esc(l.href)}"${ext(l.href)}><span class="g-icon g-${l.icon}">${LOGO[l.icon]}</span><span>${l.value}</span></a>`
+          )}</div>
+          <button class="box-link" type="button" data-goto="contact">All contacts ▶</button>
+        </section>` : ''}
       </div>
       <p class="tip">Tip: type a channel number on your keyboard to tune in</p>
+    </div>`;
+  },
+
+  about: (ch) => `
+    <div class="page about">
+      ${head(ch)}
+      <h3 class="section-h">CHANNEL GUIDE</h3>
+      <div class="guide">${list(
+        channels,
+        (c) => `<button class="guide-row" type="button" data-goto="${c.id}">
+          <span class="g-label">CH ${pad(c.num)} · ${esc(c.label.toUpperCase())}</span><span class="g-dots"></span><span class="g-value">${c.subtitle || 'Start here.'}</span>
+        </button>`
+      )}</div>
+      <h3 class="section-h">WHEN AND WHY</h3>
+      ${list(ch.why, (t) => `<p class="lead">${t}</p>`)}
+      <h3 class="section-h">HOW IT WORKS</h3>
+      <ul class="points">${list(ch.how, (t) => `<li>${t}</li>`)}</ul>
+      <h3 class="section-h">BUILT WITH</h3>
+      <ul class="points">${list(ch.builtWith, (t) => `<li>${t}</li>`)}</ul>
+      <h3 class="section-h">CREDITS</h3>
+      <ul class="points">${list(ch.credits, (t) => `<li>${t}</li>`)}</ul>
+      <h3 class="section-h">UPDATES</h3>
+      <ul class="log">${list(ch.updates, (u) => `<li><time>${u.date}</time><span>${u.text}</span></li>`)}</ul>
     </div>`,
 
   projects: (ch) => `
@@ -185,21 +264,7 @@ const pages = {
     <div class="page">
       ${head(ch)}
       <p class="lead">${ch.text}</p>
-      <div class="player" data-player>
-        <div class="disc" aria-hidden="true"></div>
-        <div class="player-info">
-          <p class="np-label">NOW PLAYING</p>
-          <p class="np-title" data-title>&nbsp;</p>
-          <p class="np-artist" data-artist>&nbsp;</p>
-          <div class="np-bar"><span data-progress></span></div>
-          <div class="np-time"><span data-elapsed>0:00</span><span data-duration>0:00</span></div>
-          <div class="np-controls">
-            <button type="button" class="np-btn" data-act="prev" aria-label="Previous song">${ICON.prev}</button>
-            <button type="button" class="np-btn np-play" data-act="toggle" data-music-toggle aria-label="Play">${ICON.play}${ICON.pause}</button>
-            <button type="button" class="np-btn" data-act="next" aria-label="Next song">${ICON.next}</button>
-          </div>
-        </div>
-      </div>
+      ${PLAYER('player')}
     </div>`,
 };
 

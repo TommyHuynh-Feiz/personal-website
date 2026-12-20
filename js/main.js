@@ -377,9 +377,10 @@ content.addEventListener('click', (e) => {
   }
   const go = e.target.closest('[data-goto]');
   if (go) {
+    e.preventDefault();
     const pub = channels.find((c) => c.id === go.dataset.goto);
     const priv = privateRoom.channels.find((c) => c.id === go.dataset.goto);
-    if (pub) switchTo({ room: 'public', ch: pub, num: pub.num });
+    if (pub) switchTo({ room: 'public', ch: pub, num: pub.num, post: go.dataset.open });
     else if (priv) switchTo(privateView(priv));
     return;
   }
