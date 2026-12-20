@@ -51,30 +51,13 @@ export const channels = [
       { date: 'SUMMER 2024', title: 'Unity Game', href: '#' },
       { date: 'SPRING 2024', title: 'Graduation', href: '#' },
       { date: 'FALL 2023', title: 'That One Guy Brought Me Into CS', href: '#' },
-      {
-        date: 'SUMMER 2023',
-        title: 'Travel 1',
-        body: [
-          'Summer 2023, I was 16 years old and wanted to go back to my hometown in Vietnam to see my grandparents. My mom was busy with work, so I traveled out of the country, BY MYSELF, at 16 years old. Later I realized it was so easy, nothing difficult, and traveling alone was a way different experience from traveling with someone. More freedom and more control, but the feeling of loneliness was hiding somewhere, and I could feel it.',
-          "Going back to my hometown was fun. Grandma was always making fun of my “broken” Vietnamese, even though I know it's not, not at all.",
-          "One thing I think every computer guy wants to experience once in their life is going to a Net Cafe. OMG, it was amazing. The second you sit down, you're stuck there; you cannot leave. You sit at a computer for the entire day, and someone is always bringing food and drinks right to your table, so you don't need to get up from the chair at all (the chair was very comfy too). One day I sat at the Net Cafe from 9am to 10pm, and the total cost, including food, was under $15. I just love Net Cafes, nothing else.",
-          "That's pretty much it for summer, just having a good time.",
-        ],
-      },
-      {
-        date: 'SPRING 2023',
-        title: 'Big Move',
-        body: [
-          'While continuing to learn about programming, I met many people at my school who also loved coding, so I joined the coding club. Coding club was very fun. It was the pre-AI era, so we were building fun, stupid things that were very simple but took multiple weeks. Looking back now, those things could be built with AI in like 15–20 minutes.',
-          '<strong>AP exam:</strong> it was easy. The AP credit later transferred to my university, so it was worth it.',
-        ],
-      },
+      { date: 'SUMMER 2023', title: 'Travel 1', href: '#' },
+      { date: 'SPRING 2023', title: 'Big Move', href: '#' },
       {
         date: 'FALL 2022',
         title: 'Beginning of Learning CS',
         body: [
-          'Fall 2022, I was still a teenager, moving up to 11th grade and into advanced classes like AP and Honors, so I had to meet new people: people who are smart and hardworking.',
-          "My first ever AP class was AP Computer Science Principles. I was in the last year where they taught JavaScript instead of Python like nowadays. I did so many projects, and I think it was the first time I got interested in CS. I always wanted to work in tech but didn't know where to start, so that class was super special to me.",
+          "Fall 2022, my first AP class was AP Computer Science Principles. I was in the last year where they taught JavaScript instead of Python like nowadays. I did so many school projects, and I think it was the first time I got interested in CS. I always wanted to work in tech but didn't know where to start, so this class is where all things started.",
         ],
       },
     ],
