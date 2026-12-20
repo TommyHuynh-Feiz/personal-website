@@ -126,7 +126,7 @@ function viewFromHash() {
 function render(v, { animate = false } = {}) {
   cleanup?.();
   view = v;
-  setDark(v.room !== 'public');
+  setDark(v.room === 'gate');
   const out = v.room === 'gate' ? renderGate(gate) : renderChannel(v.ch, v.num, v.post);
   content.innerHTML = out.html;
   backdrop.innerHTML = out.backdrop;
@@ -147,7 +147,7 @@ function render(v, { animate = false } = {}) {
   cleanup = startPageTimers();
 }
 
-// The secret channel (CH 67 and the private room) gets the dark theme and the embers.
+// The question page on CH 67 gets the scary dark theme and the embers. The private room keeps the normal look.
 function setDark(on) {
   tv.classList.toggle('dark', on);
   if (on && !stopEmbers) stopEmbers = mountEmbers(embers);

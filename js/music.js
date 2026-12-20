@@ -288,8 +288,8 @@ export function mountVisualizer(canvas) {
     const bw = (w - gap * (bars - 1)) / bars;
     const maxH = h * 0.5;
     const grad = g.createLinearGradient(0, h, 0, h - maxH);
-    grad.addColorStop(0, 'rgba(168, 0, 15, 0.18)');
-    grad.addColorStop(1, 'rgba(255, 58, 26, 0.6)');
+    grad.addColorStop(0, 'rgba(229, 25, 28, 0.15)');
+    grad.addColorStop(1, 'rgba(229, 25, 28, 0.6)');
 
     for (let i = 0; i < bars; i++) {
       // spread bars from bass (left) to the melody range (right), lifting the quieter right side
@@ -299,7 +299,7 @@ export function mountVisualizer(canvas) {
       const x = i * (bw + gap);
       g.fillStyle = grad;
       g.fillRect(x, h - bh, bw, bh);
-      g.fillStyle = 'rgba(255, 150, 70, 0.8)';
+      g.fillStyle = 'rgba(255, 212, 0, 0.75)';
       g.fillRect(x, h - bh - 7, bw, 3);
     }
   };

@@ -14,9 +14,10 @@
    11. Contact and About Site
    12. Music player
    13. No signal
-   14. Private room (CH 67 and after)
-   15. Smaller screens
-   16. Reduced motion
+   14. Private room
+   15. CH 67 question page (the scary one)
+   16. Smaller screens
+   17. Reduced motion
    ===================================================================== */
 
 /* ================= 1. Colors and fonts ================= */
@@ -874,7 +875,90 @@ button { font: inherit; color: inherit; }
 .nosig-box small { display: block; font-size: 18px; letter-spacing: 0.08em; color: #bbb; }
 @keyframes fade-in { from { opacity: 0; } }
 
-/* ================= 14. Private room (CH 67 and after) ================= */
+/* ================= 14. Private room ================= */
+
+/* the normal look, with yellow corner stripes and a yellow lit button */
+.tv.private .picture {
+  background: linear-gradient(
+    112deg,
+    var(--yellow) 0 4.5%, var(--black) 4.5% 5.6%, var(--yellow) 5.6% 7.2%,
+    var(--black) 7.2% 92.8%,
+    var(--yellow) 92.8% 94.4%, var(--black) 94.4% 95.5%, var(--yellow) 95.5%
+  );
+}
+.tv.powered.private .ch-btn[aria-current="true"] { background: linear-gradient(180deg, #ffe14d, #e0b800); color: var(--black); }
+.tv.powered.private .ch-btn[aria-current="true"] .num { color: #6b5600; }
+.tv.powered.private .ch-btn[aria-current="true"] .led { background: var(--red-hot); box-shadow: 0 0 8px var(--red-hot); }
+
+/* text stays readable over the music bars on the private room's home page */
+.screen.vhs .sub { color: #f2d4d4; }
+.screen.vhs .sub, .screen.vhs .lead { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
+
+/* picture cards (Music, Games, Food, Movies) */
+.media-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.card.media { padding: 0; overflow: hidden; }
+.card.media h3 { font-size: 28px; }
+.media-img {
+  position: relative;
+  aspect-ratio: var(--ratio, 1);
+  overflow: hidden;
+  border-bottom: 2px solid rgba(246, 244, 240, 0.85);
+  background: radial-gradient(rgba(0, 0, 0, 0.28) 1.4px, transparent 1.7px) 0 0 / 9px 9px, var(--red);
+}
+.media-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.media-body { padding: 16px 18px 18px; }
+.media-label { margin: 6px 0 0; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; color: var(--dim); }
+
+/* placeholder shown until a picture is added */
+.ph { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; }
+.ph b { font-size: 56px; font-weight: 400; line-height: 1; }
+.ph small {
+  padding: 2px 10px 0;
+  font-family: var(--pixel);
+  font-size: 18px;
+  letter-spacing: 0.16em;
+  color: var(--black);
+  background: var(--white);
+  transform: skewX(-10deg);
+}
+
+/* Music: top 3 songs */
+.songs { list-style: none; margin: 8px 0 0; padding: 0; counter-reset: song; }
+.songs li {
+  counter-increment: song;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.songs li::before { content: counter(song, decimal-leading-zero); font-family: var(--pixel); font-size: 20px; color: var(--yellow); }
+
+/* Games: hours played */
+.level {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 2px 14px 0;
+  font-family: var(--pixel);
+  font-size: 26px;
+  letter-spacing: 0.06em;
+  color: #fff;
+  background: var(--red);
+  transform: skewX(-12deg);
+}
+.card:hover .level { background: var(--black); }
+
+/* Food and Movies: stars out of 10 */
+.year { font-size: 22px; color: var(--dim); transition: color 0.2s; }
+.card:hover .year { color: #fff; }
+.rating { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 8px; }
+.stars { font-size: 15px; letter-spacing: 1px; color: var(--yellow); }
+.stars .off { color: rgba(246, 244, 240, 0.22); }
+.card:hover .stars .off { color: rgba(0, 0, 0, 0.3); }
+.score { font-family: var(--pixel); font-size: 24px; line-height: 1; color: var(--white); }
+
+/* ================= 15. CH 67 question page (the scary one) ================= */
 
 /* same layout, darker colors: blood red, ember orange and a black void */
 .tv.dark {
@@ -905,21 +989,12 @@ button { font: inherit; color: inherit; }
   96.5% { opacity: 0.12; }
 }
 .tv.dark .title { text-shadow: 4px 4px 0 var(--red), 0 0 26px rgba(255, 42, 26, 0.35); }
-.tv.dark .card { border-color: rgba(246, 244, 240, 0.35); background: rgba(14, 6, 7, 0.82); }
-.tv.dark .card:hover { border-color: var(--white); }
-.screen.vhs .sub { color: #f2d4d4; }
-.screen.vhs .sub, .screen.vhs .lead { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
 
 /* rising embers (drawn by embers.js) */
 .embers { position: absolute; inset: 0; display: none; width: 100%; height: 100%; pointer-events: none; }
 .tv.dark .embers { display: block; }
 
-/* the lit button glows ember orange */
-.tv.powered.private .ch-btn[aria-current="true"] { background: linear-gradient(180deg, #ff8a3d, #d9480f); color: var(--black); }
-.tv.powered.private .ch-btn[aria-current="true"] .num { color: #5c1a00; }
-.tv.powered.private .ch-btn[aria-current="true"] .led { background: #ffe2b8; box-shadow: 0 0 8px #ffb070; }
-
-/* CH 67 question screen: fog, floating daggers and eyes in the dark (built in void.js) */
+/* fog, floating daggers and eyes in the dark (built in void.js) */
 .void { position: absolute; inset: 0; overflow: hidden; }
 .fog {
   position: absolute;
@@ -1032,71 +1107,7 @@ button { font: inherit; color: inherit; }
 .gate-msg.bad { color: #ff7a7a; }
 .gate-msg.ok { color: var(--yellow); }
 
-/* picture cards (Music, Games, Food, Movies) */
-.media-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
-.card.media { padding: 0; overflow: hidden; }
-.card.media h3 { font-size: 28px; }
-.media-img {
-  position: relative;
-  aspect-ratio: var(--ratio, 1);
-  overflow: hidden;
-  border-bottom: 2px solid rgba(246, 244, 240, 0.85);
-  background: radial-gradient(rgba(0, 0, 0, 0.28) 1.4px, transparent 1.7px) 0 0 / 9px 9px, var(--red);
-}
-.media-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.media-body { padding: 16px 18px 18px; }
-.media-label { margin: 6px 0 0; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; color: var(--dim); }
-
-/* placeholder shown until a picture is added */
-.ph { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; }
-.ph b { font-size: 56px; font-weight: 400; line-height: 1; }
-.ph small {
-  padding: 2px 10px 0;
-  font-family: var(--pixel);
-  font-size: 18px;
-  letter-spacing: 0.16em;
-  color: var(--black);
-  background: var(--white);
-  transform: skewX(-10deg);
-}
-
-/* Music: top 3 songs */
-.songs { list-style: none; margin: 8px 0 0; padding: 0; counter-reset: song; }
-.songs li {
-  counter-increment: song;
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  padding: 6px 0;
-  border-top: 1px solid var(--line);
-  font-size: 14px;
-}
-.songs li::before { content: counter(song, decimal-leading-zero); font-family: var(--pixel); font-size: 20px; color: var(--yellow); }
-
-/* Games: hours played */
-.level {
-  display: inline-block;
-  margin-top: 8px;
-  padding: 2px 14px 0;
-  font-family: var(--pixel);
-  font-size: 26px;
-  letter-spacing: 0.06em;
-  color: #fff;
-  background: var(--red);
-  transform: skewX(-12deg);
-}
-.card:hover .level { background: var(--black); }
-
-/* Food and Movies: stars out of 10 */
-.year { font-size: 22px; color: var(--dim); transition: color 0.2s; }
-.card:hover .year { color: #fff; }
-.rating { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 8px; }
-.stars { font-size: 15px; letter-spacing: 1px; color: var(--yellow); }
-.stars .off { color: rgba(246, 244, 240, 0.22); }
-.card:hover .stars .off { color: rgba(0, 0, 0, 0.3); }
-.score { font-family: var(--pixel); font-size: 24px; line-height: 1; color: var(--white); }
-
-/* ================= 15. Smaller screens ================= */
+/* ================= 16. Smaller screens ================= */
 
 @media (max-width: 1100px) {
   .panel { grid-template-columns: 1fr auto; grid-template-areas: "channels controls"; }
@@ -1162,7 +1173,7 @@ button { font: inherit; color: inherit; }
   .dagger:nth-of-type(2), .eyes:nth-of-type(3) { display: none; }
 }
 
-/* ================= 16. Reduced motion (visitors who turned animations off) ================= */
+/* ================= 17. Reduced motion (visitors who turned animations off) ================= */
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
