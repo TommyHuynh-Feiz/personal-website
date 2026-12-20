@@ -3,6 +3,7 @@ import { renderChannel, renderGate, pad } from './render.js';
 import * as music from './music.js';
 import { mountEmbers } from './embers.js';
 import { mountPets } from './pets.js';
+import { slowScroll } from './slowscroll.js';
 
 const $ = (s) => document.querySelector(s);
 const tv = $('#tv');
@@ -86,6 +87,7 @@ content.addEventListener(
   { passive: true }
 );
 phone.addEventListener('change', () => showPanel());
+slowScroll(content, phone);
 
 keypad.innerHTML =
   '<div class="keypad-title">CHANNEL</div>' +

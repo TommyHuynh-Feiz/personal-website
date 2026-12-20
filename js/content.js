@@ -128,13 +128,13 @@ export const channels = [
     credits: [
       'Fonts: VT323 and IBM Plex Mono, from Google Fonts',
       'Colors inspired by Persona 5 Royal',
-      'Song: Beneath the Mask by Lyn and ATLUS Sound Team (Persona 5), played through Spotify',
+      'Song: Beneath the Mask (instrumental) by ATLUS Sound Team (Persona 5), played through Spotify',
       'Home page idea inspired by <a href="https://mistakemp4.neocities.org/" target="_blank" rel="noopener">mistakemp4</a>',
       'Album, game and movie pictures belong to their owners',
     ],
     // Newest first
     updates: [
-      { date: 'DEC 20, 2026', text: 'Music now plays Beneath the Mask from Spotify. Pixel cat and dog moved in.' },
+      { date: 'DEC 20, 2026', text: 'Music now plays Beneath the Mask (instrumental) from Spotify. Pixel cat and dog moved in.' },
       { date: 'DEC 20, 2026', text: 'New dashboard Home and this About Site channel.' },
       { date: 'DEC 20, 2026', text: 'Went live at tommyhuynhnet.com.' },
       { date: 'DEC 19, 2026', text: 'Built the TV: channels, blog, resume and a hidden channel.' },
@@ -236,7 +236,7 @@ export const privateRoom = {
 export const music = {
   // `spotify` songs play through Spotify's player (visitors logged in to Spotify hear the full song).
   main: [
-    { title: 'Beneath the Mask', artist: 'Lyn · ATLUS Sound Team', spotify: 'spotify:track:5XLXrm5JVMdOus1fWmTOFw' },
+    { title: 'Beneath the Mask', artist: 'Instrumental · ATLUS Sound Team', spotify: 'spotify:track:2Il4l22OHAP17Xvts61GHq' },
     { title: 'Channel One', artist: 'Jazz', builtIn: 'main' },
   ],
   darkHour: [{ title: 'Welcome Home', artist: 'Jazz', builtIn: 'darkHour' }],

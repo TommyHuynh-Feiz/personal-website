@@ -5,7 +5,7 @@ import { music as playlists } from './content.js';
 import { playSpotify } from './spotify.js';
 
 const ON_KEY = 'tv-music-on'; // set when the visitor turns music on
-const VOLUME = 0.3; // overall loudness, 0 to 1
+const VOLUME = 0.09; // overall loudness, 0 to 1
 
 let ctx = null;
 let master = null;
