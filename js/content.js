@@ -116,25 +116,24 @@ export const channels = [
     ],
     how: [
       'Every button is a channel. You can also type a channel number on your keyboard.',
-      'The ♪ button turns the music on or off. Songs play through Spotify; log in to Spotify in your browser to hear them in full.',
+      'The ♪ button turns the music on or off. The music is made live by the page itself, not a recording.',
       "Not every channel has a button. If you know me well enough, you might find one.",
     ],
     builtWith: [
       'Plain HTML, CSS and JavaScript, no frameworks',
-      'Music from Spotify (embedded player), plus jazz made live with the Web Audio API',
+      'Music made live in the browser with the Web Audio API',
       'Hosted on GitHub Pages, domain from Porkbun',
       'Built with help from Claude, an AI assistant',
     ],
     credits: [
       'Fonts: VT323 and IBM Plex Mono, from Google Fonts',
       'Colors inspired by Persona 5 Royal',
-      'Song: Beneath the Mask (instrumental) by ATLUS Sound Team (Persona 5), played through Spotify',
       'Home page idea inspired by <a href="https://mistakemp4.neocities.org/" target="_blank" rel="noopener">mistakemp4</a>',
       'Album, game and movie pictures belong to their owners',
     ],
     // Newest first
     updates: [
-      { date: 'DEC 20, 2026', text: 'Music now plays Beneath the Mask (instrumental) from Spotify. Pixel cat and dog moved in.' },
+      { date: 'DEC 20, 2026', text: 'New song, Midnight Signal: acid jazz in the spirit of Persona 5. Pixel cat and dog moved in.' },
       { date: 'DEC 20, 2026', text: 'New dashboard Home and this About Site channel.' },
       { date: 'DEC 20, 2026', text: 'Went live at tommyhuynhnet.com.' },
       { date: 'DEC 19, 2026', text: 'Built the TV: channels, blog, resume and a hidden channel.' },
@@ -227,17 +226,16 @@ export const privateRoom = {
   ],
 };
 
-// Background music: one playlist for the main channels, one for the Dark Hour.
-// Music starts muted. Visitors turn it on with the ♪ button on the TV, and the site remembers their choice.
-// (Overall loudness is VOLUME at the top of js/music.js.)
-// Tracks without `src` are built-in tunes the browser plays live (no files needed).
+// Background music: one playlist for the main channels, one for the private room.
+// Music starts off. Visitors turn it on with the ♪ button on the TV, and the site remembers their choice.
+// Overall loudness is VOLUME at the top of js/music.js.
+// `builtIn` songs are made live by the browser (see js/songs.js), so there are no audio files.
 // To add your own: put an mp3 in a `music` folder and add { title: '...', artist: '...', src: 'music/file.mp3' }.
 // Only add music you have the rights to share: a public site that plays other people's songs can be taken down.
 export const music = {
-  // `spotify` songs play through Spotify's player (visitors logged in to Spotify hear the full song).
   main: [
-    { title: 'Beneath the Mask', artist: 'Instrumental · ATLUS Sound Team', spotify: 'spotify:track:2Il4l22OHAP17Xvts61GHq' },
-    { title: 'Channel One', artist: 'Jazz', builtIn: 'main' },
+    { title: 'Midnight Signal', artist: 'Acid Jazz', builtIn: 'midnightSignal' },
+    { title: 'Channel One', artist: 'Lounge Jazz', builtIn: 'channelOne' },
   ],
-  darkHour: [{ title: 'Welcome Home', artist: 'Jazz', builtIn: 'darkHour' }],
+  private: [{ title: 'Welcome Home', artist: 'Noir Jazz', builtIn: 'welcomeHome' }],
 };

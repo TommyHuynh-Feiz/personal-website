@@ -3,7 +3,7 @@ import { renderChannel, renderGate, pad } from './render.js';
 import * as music from './music.js';
 import { mountEmbers } from './embers.js';
 import { mountPets } from './pets.js';
-import { slowScroll } from './slowscroll.js';
+import { setupPhone } from './phone.js';
 
 const $ = (s) => document.querySelector(s);
 const tv = $('#tv');
@@ -19,6 +19,7 @@ const chNum = $('#ch-num');
 const chDisplay = $('#ch-display');
 const keypad = $('#keypad');
 const powerBtn = $('#power');
+const panel = $('.panel');
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = (ms) => new Promise((r) => setTimeout(r, reduceMotion ? 0 : ms));
@@ -33,7 +34,7 @@ const buttonRoom = (room) => (room === 'private' ? 'private' : 'public');
 const chText = (v) => `CH ${pad(v.room === 'gate' ? gate.num : v.num)}`;
 const nameText = (v) => (v.room === 'gate' ? gate.label.toUpperCase() : v.ch ? v.ch.label.toUpperCase() : '');
 const isPublic = (v) => v.room === 'public';
-const musicArea = (v) => (isPublic(v) ? 'main' : 'darkHour');
+const musicArea = (v) => (isPublic(v) ? 'main' : 'private');
 const sameView = (a, b) => a && b && a.room === b.room && a.num === b.num && (a.post ?? null) === (b.post ?? null);
 
 let unlocked = false; // the birthday question is asked again every time someone comes back from the main channels
@@ -42,58 +43,20 @@ let booted = false;
 let busy = false; // true while the screen does its off/on animation
 let pendingPop = false;
 let buttonsFor = null;
-let token = 0; // newest channel change wins
 let stopEmbers = null;
 let osdTimer = 0;
 let entry = ''; // digits typed so far
 let entryTimer = 0;
 let cleanup = null; // stops timers of the current page
 
+/* ---------- setup ---------- */
+
 document.title = `${profile.name} · ${profile.role}`;
 $('#brand-name').textContent = profile.brand;
 music.mountButton($('#music-btn'));
-mountPets($('.panel'));
-
-/* ---------- phones: buttons slide away while scrolling down ---------- */
-
-const panel = $('.panel');
-const phone = matchMedia('(max-width: 760px)');
-let lastY = 0;
-let travel = 0; // how far the page has moved in the current direction
-
-function showPanel(show = true) {
-  if (!show) tv.style.setProperty('--panel-h', `${panel.offsetHeight}px`);
-  tv.classList.toggle('panel-hidden', !show);
-}
-
-content.addEventListener(
-  'scroll',
-  () => {
-    const y = content.scrollTop;
-    const dy = y - lastY;
-    lastY = y;
-    if (!phone.matches) return;
-    if (y < 24) {
-      travel = 0;
-      return showPanel();
-    }
-    // hiding the panel makes the screen taller, which nudges the page up at the very bottom: ignore that
-    const atBottom = y >= content.scrollHeight - content.clientHeight - 2;
-    if (dy < 0 && atBottom) return;
-    travel = Math.sign(dy) === Math.sign(travel) ? travel + dy : dy;
-    if (travel > 16) showPanel(false);
-    else if (travel < -10) showPanel();
-  },
-  { passive: true }
-);
-phone.addEventListener('change', () => showPanel());
-slowScroll(content, phone);
-
-keypad.innerHTML =
-  '<div class="keypad-title">CHANNEL</div>' +
-  ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'CLR', '0', 'OK']
-    .map((k) => `<button type="button" class="key${k.length > 1 ? ' small' : ''}${k === 'OK' ? ' ok' : ''}" data-key="${k}">${k}</button>`)
-    .join('');
+mountPets(panel);
+const showPanel = setupPhone({ tv, panel, content });
+buildKeypad();
 
 /* ---------- buttons, display, OSD ---------- */
 
@@ -164,7 +127,7 @@ function render(v, { animate = false } = {}) {
   cleanup?.();
   view = v;
   setDark(v.room !== 'public');
-  const out = v.room === 'gate' ? renderGate(gate) : renderChannel(v.ch, v.num, profile, v.post);
+  const out = v.room === 'gate' ? renderGate(gate) : renderChannel(v.ch, v.num, v.post);
   content.innerHTML = out.html;
   backdrop.innerHTML = out.backdrop;
   content.scrollTop = 0;
@@ -194,27 +157,14 @@ function setDark(on) {
   }
 }
 
+// Starts the moving parts of the page (music player, visualizer). Returns a function that stops them.
 function startPageTimers() {
-  const timers = [];
   const stops = [];
   const viz = backdrop.querySelector('.viz');
   if (viz) stops.push(music.mountVisualizer(viz));
   const player = content.querySelector('[data-player]');
   if (player) stops.push(music.mountPlayer(player));
-  const tc = content.querySelector('[data-timecode]');
-  if (tc) {
-    const start = Date.now();
-    timers.push(
-      setInterval(() => {
-        const s = Math.floor((Date.now() - start) / 1000);
-        tc.textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
-      }, 1000)
-    );
-  }
-  return () => {
-    timers.forEach(clearInterval);
-    stops.forEach((stop) => stop());
-  };
+  return () => stops.forEach((stop) => stop());
 }
 
 /* ---------- switching ---------- */
@@ -252,7 +202,6 @@ async function switchTo(v, { push = true } = {}) {
     showOSD(chText(v), nameText(v));
     return;
   }
-  ++token;
 
   // going between the public TV and the private room: the picture switches off and back on
   if (isPublic(v) !== isPublic(view)) {
@@ -261,7 +210,7 @@ async function switchTo(v, { push = true } = {}) {
     closeKeypad();
     clearTimeout(osdTimer);
     osd.classList.remove('show');
-    screen.classList.remove('switching', 'on-anim');
+    screen.classList.remove('on-anim');
     void screen.offsetWidth;
     screen.classList.add('off-anim');
     music.setArea(musicArea(v)); // crossfade to the other playlist
@@ -339,6 +288,18 @@ content.addEventListener('submit', (e) => {
 });
 
 /* ---------- typing a channel number ---------- */
+
+function buildKeypad() {
+  const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'CLR', '0', 'OK'];
+  keypad.innerHTML =
+    '<div class="keypad-title">CHANNEL</div>' +
+    keys
+      .map((k) => {
+        const cls = ['key', k.length > 1 && 'small', k === 'OK' && 'ok'].filter(Boolean).join(' ');
+        return `<button type="button" class="${cls}" data-key="${k}">${k}</button>`;
+      })
+      .join('');
+}
 
 function openKeypad() {
   showPanel();
