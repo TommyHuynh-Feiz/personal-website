@@ -113,10 +113,9 @@ const pages = {
     ),
 
   home: (ch) => {
-    const blog = channels.find((c) => c.id === 'blog');
-    const latest = blog?.posts.find((p) => p.body?.length);
-    const contact = channels.find((c) => c.id === 'contact');
-    const links = (ch.findMe || []).map((icon) => contact?.links.find((l) => l.icon === icon)).filter(Boolean);
+    // newest semester on the Blog (the top row), written or not
+    const latest = channels.find((c) => c.id === 'blog')?.posts[0];
+    const written = latest?.body?.length;
     return `
     <div class="page home">
       <section class="hero">
@@ -137,26 +136,20 @@ const pages = {
         </section>` : ''}
         ${latest ? `<section class="box">
           <h2 class="box-h">LATEST POST</h2>
-          <a class="latest" href="#blog/${postSlug(latest)}" data-goto="blog" data-open="${postSlug(latest)}">
+          ${written
+            ? `<a class="latest" href="#blog/${postSlug(latest)}" data-goto="blog" data-open="${postSlug(latest)}">`
+            : '<a class="latest" href="#">'}
             <time>${latest.date}</time>
             <h3>${latest.title || latest.date}</h3>
-            <span class="more">Read it ▶</span>
+            <span class="more">${written ? 'Read it ▶' : 'Coming soon'}</span>
           </a>
           <button class="box-link" type="button" data-goto="blog">All posts ▶</button>
         </section>` : ''}
-        <section class="box">
+        <section class="box wide">
           <h2 class="box-h">NOW PLAYING</h2>
           ${PLAYER('player mini')}
           <p class="box-foot">Music starts off. Press ▶ or the ♪ button to turn it on.</p>
         </section>
-        ${links.length ? `<section class="box">
-          <h2 class="box-h">FIND ME</h2>
-          <div class="find">${list(
-            links,
-            (l) => `<a class="find-row" href="${esc(l.href)}"${ext(l.href)}><span class="g-icon g-${l.icon}">${LOGO[l.icon]}</span><span>${l.value}</span></a>`
-          )}</div>
-          <button class="box-link" type="button" data-goto="contact">All contacts ▶</button>
-        </section>` : ''}
       </div>
       <p class="tip">Tip: type a channel number on your keyboard to tune in</p>
     </div>`;

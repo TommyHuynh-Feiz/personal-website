@@ -392,13 +392,10 @@ button { font: inherit; color: inherit; }
 .latest time { font-family: var(--pixel); font-size: 20px; color: var(--yellow); }
 .latest h3 { margin: 4px 0 8px; font-family: var(--pixel); font-weight: 400; font-size: 30px; line-height: 1; }
 .latest .more { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; }
-.find { display: flex; flex-direction: column; gap: 4px; }
-.find-row { display: flex; align-items: center; gap: 12px; padding: 7px 8px; font-size: 14px; color: inherit; text-decoration: none; overflow-wrap: anywhere; transition: background 0.15s; }
-.find-row:hover { background: var(--red); }
-.find-row .g-icon { flex: none; }
+.box.wide { grid-column: 1 / -1; }
 /* small player inside the NOW PLAYING box */
 .player.mini { max-width: none; margin-top: 0; padding: 0; border: 0; background: none; box-shadow: none; gap: 16px; }
-.player.mini .disc { width: 74px; height: 74px; }
+.player.mini .disc { width: 84px; height: 84px; }
 .player.mini .np-label { display: none; }
 .player.mini .np-title { font-size: 30px; }
 .player.mini .np-controls .np-btn { height: 34px; }
@@ -839,6 +836,54 @@ button { font: inherit; color: inherit; }
   .panel { grid-template-columns: 1fr auto; grid-template-areas: "channels controls"; }
   .brand { display: none; }
 }
+/* ================= pixel pets on top of the button panel ================= */
+.pets { position: absolute; top: 0; left: 0; right: 0; height: 0; z-index: 8; pointer-events: none; }
+.pet {
+  position: absolute;
+  bottom: -2px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background: none;
+  pointer-events: auto;
+}
+.pet svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.5)); }
+.pet.cat { left: 14px; }
+.pet.dog { right: 180px; }
+.pet:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+/* blink now and then */
+.pet .lid { opacity: 0; animation: pet-blink 5s steps(1) infinite; }
+.pet.dog .lid { animation-duration: 6.5s; animation-delay: -2s; }
+@keyframes pet-blink { 0% { opacity: 0; } 94% { opacity: 1; } 97% { opacity: 0; } }
+/* the dog wags its tail */
+.pet .t0 { animation: wag-a 0.6s steps(1) infinite; }
+.pet .t1 { animation: wag-b 0.6s steps(1) infinite; }
+@keyframes wag-a { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes wag-b { 0% { opacity: 0; } 50% { opacity: 1; } }
+/* click: a little hop and a speech bubble */
+.pet-say {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  padding: 2px 8px 0;
+  font-family: var(--pixel);
+  font-size: 18px;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: var(--black);
+  background: var(--white);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  translate: -50% 4px;
+  pointer-events: none;
+  transition: opacity 0.15s, translate 0.15s;
+}
+.pet.talk .pet-say { opacity: 1; translate: -50% -6px; }
+.pet.talk svg { animation: pet-hop 0.32s steps(2); }
+@keyframes pet-hop { 50% { translate: 0 -5px; } }
+
 @media (max-width: 980px) {
   .ch-btn .num { display: none; }
   .ch-btn { padding: 10px 11px 9px; }
@@ -849,6 +894,9 @@ button { font: inherit; color: inherit; }
   .ch-btn { gap: 6px; padding: 10px 8px 9px; letter-spacing: 0.06em; }
 }
 @media (max-width: 760px) {
+  .pet { width: 36px; height: 36px; }
+  .pet.cat { left: 6px; }
+  .pet.dog { right: 14px; }
   .log li { grid-template-columns: 1fr; gap: 2px; }
   .now div { grid-template-columns: 76px 1fr; }
   .void-shade { background: linear-gradient(90deg, rgba(3, 2, 2, 0.9) 0%, rgba(3, 2, 2, 0.72) 65%, rgba(3, 2, 2, 0.35) 100%); }
@@ -883,4 +931,6 @@ button { font: inherit; color: inherit; }
   .tv.dark .picture::after, .fog, .dagger, .gate .title { animation: none; }
   .eyes { animation: none; opacity: 0.8; }
   .eyes i { animation: none; }
+  .pet .lid, .pet .t0, .pet .t1, .pet.talk svg { animation: none; }
+  .pet .t1 { opacity: 0; }
 }

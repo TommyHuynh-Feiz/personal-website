@@ -2,6 +2,7 @@ import { profile, channels, privateRoom } from './content.js';
 import { renderChannel, renderGate, pad } from './render.js';
 import * as music from './music.js';
 import { mountEmbers } from './embers.js';
+import { mountPets } from './pets.js';
 
 const $ = (s) => document.querySelector(s);
 const tv = $('#tv');
@@ -50,6 +51,7 @@ let cleanup = null; // stops timers of the current page
 document.title = `${profile.name} · ${profile.role}`;
 $('#brand-name').textContent = profile.brand;
 music.mountButton($('#music-btn'));
+mountPets($('.panel'));
 
 keypad.innerHTML =
   '<div class="keypad-title">CHANNEL</div>' +

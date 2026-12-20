@@ -26,8 +26,6 @@ export const channels = [
         { label: 'READING', text: 'Description' },
       ],
     },
-    // Which Contact links show in the "Find me" box (by icon name)
-    findMe: ['github', 'linkedin', 'email'],
   },
   {
     num: 2,
