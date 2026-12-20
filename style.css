@@ -426,7 +426,7 @@ button { font: inherit; color: inherit; }
 }
 .pet svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.5)); }
 .pet.cat { left: 14px; }
-.pet.dog { right: 180px; }
+.pet.dog { right: 14px; }
 .pet:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
 
 /* blink now and then */
@@ -1154,7 +1154,7 @@ button { font: inherit; color: inherit; }
   .tv.panel-hidden .pets { opacity: 0; pointer-events: none; }
   .pet { width: 36px; height: 36px; }
   .pet.cat { left: 6px; }
-  .pet.dog { right: 14px; }
+  .pet.dog { right: 6px; }
 
   /* pages: stack the columns */
   .now div { grid-template-columns: 76px 1fr; }
