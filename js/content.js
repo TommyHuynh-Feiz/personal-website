@@ -113,6 +113,15 @@ export const channels = [
         ],
       },
       {
+        label: 'My Laptop',
+        specs: [
+          ['Model', 'Razer Blade 15 (2022)'],
+          ['CPU', 'Intel Core, 12th generation'],
+          ['Memory', '32 GB'],
+          ['OS', 'Windows 11'],
+        ],
+      },
+      {
         label: 'Accessories',
         specs: [
           ['Monitors', 'Alienware AW2521HF, 240 Hz<br>Gigabyte G25F2, 200 Hz<br>Acer KG251Q, 200 Hz'],
