@@ -100,9 +100,28 @@ export const channels = [
     intro: [
       "Hi! I'm Tommy, a 4th-year Software Engineering student at Kennesaw State University (KSU), passionate about technology, software development, and artificial intelligence.",
     ],
-    // A list with nothing in it shows "Coming soon".
+    // `specs` shows as rows (name and value), `items` as small tags.
     tools: [
-      { label: 'Hardware', items: [] },
+      {
+        label: 'My PC',
+        specs: [
+          ['CPU', 'AMD Ryzen 7 5800XT'],
+          ['Graphics', 'NVIDIA GeForce RTX 3070 Ti, 8 GB'],
+          ['Memory', 'Corsair Vengeance LPX 64 GB (4 × 16 GB) DDR4'],
+          ['Motherboard', 'Gigabyte B550M K'],
+          ['Storage', 'Intel 660p 1 TB SSD<br>WD SN740 512 GB SSD'],
+        ],
+      },
+      {
+        label: 'Accessories',
+        specs: [
+          ['Monitors', 'Alienware AW2521HF, 240 Hz<br>Gigabyte G25F2, 200 Hz<br>Acer KG251Q, 200 Hz'],
+          ['Keyboards', 'Razer Huntsman Mini<br>Razer Ornata Chroma'],
+          ['Mouse', 'Logitech G PRO X2 SUPERSTRIKE'],
+          ['Microphone', 'Razer Seiren V3 Mini'],
+          ['Controller', '8BitDo wireless controller'],
+        ],
+      },
       { label: 'Software', items: ['Git', 'GitHub', 'Claude'] },
     ],
     contactNote: 'Say hi. I usually reply within a day.',

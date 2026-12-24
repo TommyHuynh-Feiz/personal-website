@@ -17,6 +17,7 @@ const ext = (href) => (/^https?:/.test(href || '') ? ' target="_blank" rel="noop
 
 const list = (items, fn) => (items || []).map(fn).join('');
 const bullets = (items, cls = 'points') => `<ul class="${cls}">${list(items, (t) => `<li>${t}</li>`)}</ul>`;
+const specs = (rows) => `<dl class="specs">${list(rows, ([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>`;
 const chips = (items) => `<div class="chips">${list(items, (s) => `<span class="chip">${s}</span>`)}</div>`;
 
 // Blog posts: the address of a post comes from its date, e.g. FALL 2022 -> #blog/fall-2022
@@ -204,7 +205,7 @@ const pages = {
       <h2 class="section-h">WHAT I'M DOING NOW</h2>
       ${nowList(channel('home').now)}
       <h2 class="section-h">TOOLS</h2>
-      ${list(ch.tools, (t) => `<h3 class="tool-h">${t.label}</h3>${t.items.length ? chips(t.items) : '<p class="note">Coming soon</p>'}`)}
+      ${list(ch.tools, (t) => `<h3 class="tool-h">${t.label}</h3>${t.specs ? specs(t.specs) : chips(t.items)}`)}
     </div>`,
 
   about: (ch) => `

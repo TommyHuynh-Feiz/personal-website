@@ -761,7 +761,11 @@ button { font: inherit; color: inherit; }
 
 /* About Site */
 .about .guide, .me .guide { margin-top: 10px; }
-.tool-h { margin: 18px 0 10px; font-family: var(--pixel); font-weight: 400; font-size: 26px; line-height: 1; color: var(--yellow); }
+.specs { margin: 0; border-top: 1px solid var(--line); }
+.specs div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 2px 16px; padding: 11px 4px; border-bottom: 1px solid var(--line); }
+.specs dt { font-size: 14px; line-height: 1.6; color: var(--dim); }
+.specs dd { margin: 0; font-size: 15px; line-height: 1.6; }
+.tool-h { margin: 28px 0 10px; font-family: var(--pixel); font-weight: 400; font-size: 26px; line-height: 1; color: var(--yellow); }
 .about .guide-row { width: 100%; border-width: 0 0 1px; text-align: left; cursor: pointer; font: inherit; background: none; }
 .about .guide-row:hover { background: var(--red); }
 .about .lead a { color: var(--yellow); }
@@ -1245,6 +1249,7 @@ button { font: inherit; color: inherit; }
 
   /* pages: stack the columns */
   .now { grid-template-columns: minmax(0, 1fr); }
+  .specs div { grid-template-columns: 104px minmax(0, 1fr); gap: 2px 12px; }
   .post { grid-template-columns: 1fr; gap: 4px; }
   .post .go { display: none; }
   .job { grid-template-columns: 1fr; gap: 4px; }
