@@ -182,7 +182,7 @@ export const channels = [
       'Built with help from Claude, an AI assistant',
     ],
     credits: [
-      'Fonts: VT323 and IBM Plex Mono, from Google Fonts',
+      'Fonts: Barlow Condensed and IBM Plex Sans, from Google Fonts',
       'Colors inspired by Persona 5 Royal',
       'Home page idea inspired by <a href="https://mistakemp4.neocities.org/" target="_blank" rel="noopener">mistakemp4</a>',
       'Side panel layout inspired by <a href="https://www.taniarascia.com/" target="_blank" rel="noopener">Tania Rascia</a>',
@@ -190,6 +190,7 @@ export const channels = [
     ],
     // Newest first
     updates: [
+      { date: 'DEC 24, 2026', text: 'Smoother fonts, and two new pets on the TV: Pixel the cat and Static the dog.' },
       { date: 'DEC 24, 2026', text: 'New layout: channel buttons on the side, and an About Me channel.' },
       { date: 'DEC 20, 2026', text: 'New song, Midnight Signal: acid jazz in the spirit of Persona 5. Pixel cat and dog moved in.' },
       { date: 'DEC 20, 2026', text: 'New dashboard Home and this About Site channel.' },
