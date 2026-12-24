@@ -1,9 +1,10 @@
-import { profile, channels, privateRoom } from './content.js';
-import { renderChannel, renderGate, renderSocials, player, pad } from './render.js';
+import { profile, channels, hiddenChannels, privateRoom } from './content.js';
+import { renderChannel, renderGate, renderSocials, player, pad, pathOf, pageInfo, postSlug, LOST } from './render.js';
 import * as music from './music.js';
 import { mountEmbers } from './embers.js';
 import { mountPets } from './pets.js';
 import { setupPhone } from './phone.js';
+import { mountGame } from './game.js';
 
 const $ = (s) => document.querySelector(s);
 const tv = $('#tv');
@@ -51,7 +52,6 @@ let cleanup = null; // stops timers of the current page
 
 /* ---------- setup ---------- */
 
-document.title = `${profile.name} · ${profile.role}`;
 $('#brand-name').textContent = profile.brand;
 $('#bio').textContent = profile.bio;
 $('#socials').innerHTML = renderSocials();
@@ -71,22 +71,27 @@ function buildButtons(room) {
   tv.classList.toggle('private', r === 'private');
   nav.innerHTML = '';
   lists[r].forEach((ch, i) => {
-    const b = document.createElement('button');
-    b.type = 'button';
+    const b = document.createElement('a');
+    b.href = addressOf({ room: r, ch });
     b.className = 'ch-btn';
     b.dataset.num = ch.num;
     b.style.setProperty('--i', i);
     b.innerHTML = `<span class="led"></span><span class="num">${pad(ch.num)}</span><span class="lbl">${ch.label}</span>`;
-    b.addEventListener('click', () => tune(ch.num));
+    b.addEventListener('click', (e) => {
+      if (newTabClick(e)) return;
+      e.preventDefault();
+      tune(ch.num);
+    });
     nav.append(b);
   });
 }
 
 function setActive(v) {
   nav.querySelectorAll('.ch-btn').forEach((b) =>
-    b.setAttribute('aria-current', String(v.room !== 'gate' && Number(b.dataset.num) === v.num))
+    b.setAttribute('aria-current', v.room !== 'gate' && Number(b.dataset.num) === v.num ? 'page' : 'false')
   );
   chNum.textContent = pad(v.room === 'gate' ? gate.num : v.num);
+  document.title = v.ch && channels.includes(v.ch) ? pageInfo(v.ch, v.post).title : `${nameText(v) || 'NO SIGNAL'} · ${profile.name}`;
 }
 
 function flashButton(num) {
@@ -105,24 +110,48 @@ function showOSD(top, bottom = '', ms = 2600, msg = false) {
   if (ms) osdTimer = setTimeout(() => osd.classList.remove('show'), ms);
 }
 
-/* ---------- address bar (#home, #music, ...) ---------- */
+/* ---------- address bar ---------- */
 
-function updateHash(v) {
-  const id = v.room === 'gate' ? 'private' : v.ch && (v.post ? `${v.ch.id}/${v.post}` : v.ch.id);
-  if (id && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+// Public channels have real addresses (/blog/). The hidden game and the private room use /#signal, /#private, ...
+function addressOf(v) {
+  if (v.room === 'gate') return '/#private';
+  if (!v.ch) return null; // an empty channel keeps the current address
+  return isPublic(v) && channels.includes(v.ch) ? pathOf(v.ch, v.post) : `/#${v.ch.id}`;
 }
+
+function updateAddress(v) {
+  const to = addressOf(v);
+  if (to && location.pathname + location.hash !== to) history.pushState(null, '', to);
+}
+
+// ctrl/cmd/shift + click or a middle click: let the browser open the link in a new tab
+const newTabClick = (e) => e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey;
 
 const privateView = (ch = privateRoom.channels[0]) =>
   unlocked ? { room: 'private', ch, num: ch.num } : { room: 'gate', next: ch };
 
-function viewFromHash() {
-  const [name, post] = decodeURIComponent(location.hash.slice(1)).split('/');
-  const id = name === 'contact' ? 'me' : name; // old links to #contact open About Me
-  const pub = channels.find((c) => c.id === id);
-  if (pub) return { room: 'public', ch: pub, num: pub.num, post: post && pub.posts ? post : undefined };
-  const priv = privateRoom.channels.find((c) => c.id === id);
-  if (priv) return privateView(priv);
-  return { room: 'public', ch: channels[0], num: channels[0].num };
+function publicView(ch, post) {
+  if (!ch || (post && !ch.posts?.some((p) => p.body && postSlug(p) === post))) return null;
+  return { room: 'public', ch, num: ch.num, post };
+}
+
+function viewFromAddress() {
+  if (location.hash.length > 1) {
+    const [name, post] = location.hash.slice(1).split('/');
+    // old links such as /#resume and /#contact still work: they move to the new address
+    const old = publicView(channels.find((c) => c.id === (name === 'contact' ? 'me' : name)), post);
+    if (old) {
+      history.replaceState(null, '', addressOf(old));
+      return old;
+    }
+    const hidden = hiddenChannels.find((c) => c.id === name);
+    if (hidden) return publicView(hidden);
+    const priv = privateRoom.channels.find((c) => c.id === name);
+    if (priv) return privateView(priv);
+  }
+  const [name, post] = location.pathname.replace(/index\.html$/, '').split('/').filter(Boolean);
+  const ch = name ? channels.find((c) => (c.path || c.id) === name && c.id !== 'home') : channels[0];
+  return publicView(ch, post) ?? { room: 'public', ch: null, num: LOST };
 }
 
 /* ---------- drawing a page ---------- */
@@ -169,6 +198,8 @@ function startPageTimers() {
   if (viz) stops.push(music.mountVisualizer(viz));
   const card = content.querySelector('[data-player]');
   if (card) stops.push(music.mountPlayer(card));
+  const game = content.querySelector('[data-game]');
+  if (game) stops.push(mountGame(game));
   return () => stops.forEach((stop) => stop());
 }
 
@@ -188,7 +219,7 @@ async function switchTo(v, { push = true } = {}) {
     if (!push) pendingPop = true;
     return;
   }
-  if (push) updateHash(v);
+  if (push) updateAddress(v);
 
   // first picture after the page loads
   if (!booted) {
@@ -242,14 +273,15 @@ function afterPower(v) {
   showOSD(chText(v), nameText(v));
   if (pendingPop) {
     pendingPop = false;
-    switchTo(viewFromHash(), { push: false });
+    switchTo(viewFromAddress(), { push: false });
   }
 }
 
 function tune(num) {
   const room = buttonRoom(view?.room ?? 'public');
   if (room === 'public' && num === SECRET_NUM) return switchTo(privateView());
-  const ch = lists[room].find((c) => c.num === num) ?? null;
+  const all = room === 'public' ? [...channels, ...hiddenChannels] : lists[room];
+  const ch = all.find((c) => c.num === num) ?? null;
   switchTo({ room, ch, num });
 }
 
@@ -375,12 +407,7 @@ addEventListener('keydown', (e) => {
 /* ---------- links inside the pages ---------- */
 
 content.addEventListener('click', (e) => {
-  const post = e.target.closest('[data-post]');
-  if (post) {
-    e.preventDefault();
-    switchTo({ ...view, post: post.dataset.post });
-    return;
-  }
+  if (newTabClick(e)) return;
   const go = e.target.closest('[data-goto]');
   if (go) {
     e.preventDefault();
@@ -388,10 +415,6 @@ content.addEventListener('click', (e) => {
     const priv = privateRoom.channels.find((c) => c.id === go.dataset.goto);
     if (pub) switchTo({ room: 'public', ch: pub, num: pub.num, post: go.dataset.open });
     else if (priv) switchTo(privateView(priv));
-    return;
-  }
-  if (e.target.closest('[data-placeholder]')) {
-    showOSD('NO PDF YET', 'ADD IT IN content.js', 2600, true);
     return;
   }
   if (e.target.closest('a[href="#"]')) {
@@ -404,11 +427,11 @@ content.addEventListener('click', (e) => {
 content.addEventListener('error', (e) => e.target instanceof HTMLImageElement && e.target.remove(), true);
 
 // back / forward buttons flip channels too
-addEventListener('popstate', () => switchTo(viewFromHash(), { push: false }));
+addEventListener('popstate', () => switchTo(viewFromAddress(), { push: false }));
 
 /* ---------- switch on ---------- */
 
-const first = viewFromHash();
+const first = viewFromAddress();
 buildButtons(first.room);
 setActive(first);
 setTimeout(() => switchTo(first, { push: false }), 500);

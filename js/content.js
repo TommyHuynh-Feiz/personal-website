@@ -2,8 +2,10 @@
 // Links set to '#' show a "coming soon" message until you add a real one.
 
 export const profile = {
-  name: 'Tommy',
+  name: 'Tommy Huynh', // shown in the browser tab and search results
   role: 'Software Engineering Student',
+  url: 'https://tommyhuynhnet.com',
+  description: 'Tommy Huynh is a software engineering student at Kennesaw State University. Projects, blog and resume, on a retro TV you can flip through.',
   brand: 'TOMMY', // printed on the TV frame like a brand logo
   // short intro in the side panel (PC only)
   bio: "I'm Tommy, a software engineering student. This website is built around the idea of a TV, so take your time and explore.",
@@ -35,11 +37,34 @@ export const channels = [
     label: 'Projects',
     title: 'Projects',
     subtitle: 'Things I have built.',
+    // `points` and `links` show on the Projects channel only. Add `img: 'img/name.png'` later if you like.
     items: [
-      { title: 'Project One', text: 'Description', tags: ['React', 'Node'], href: '#' },
-      { title: 'Project Two', text: 'Description', tags: ['Python', 'Data'], href: '#' },
-      { title: 'Project Three', text: 'Description', tags: ['Design'], href: '#' },
-      { title: 'This TV', text: 'My personal website as a retro TV: channels to flip through, a hidden room, and music the browser plays live.', tags: ['HTML', 'CSS', 'JS'], href: '#' },
+      {
+        title: 'This TV',
+        text: 'My personal website as a retro TV: channels to flip through, a hidden room, and music the browser plays live.',
+        tags: ['HTML', 'CSS', 'JavaScript'],
+        points: [
+          'No frameworks: plain HTML, CSS and JavaScript modules.',
+          'The songs are not audio files. The browser plays every note with the Web Audio API.',
+          'Works with a keyboard, a mouse or a finger, and calms down for people who turn animations off.',
+          'Built with help from Claude, an AI assistant.',
+        ],
+        links: [
+          { label: 'See the code', href: 'https://github.com/TommyHuynh-Feiz/personal-website' },
+          { label: 'How it works', goto: 'about' },
+        ],
+      },
+      {
+        title: 'Moonlight Library',
+        text: 'A personal book library and reading tracker: sort books by want to buy, own, reading and completed, then rate and review the finished ones.',
+        tags: ['HTML', 'CSS', 'JavaScript'],
+        status: 'In progress',
+        points: [
+          'A shelf for each genre, plus a checklist.',
+          'Your own photos can be the book covers.',
+          'Everything is saved in the browser, so there is no account to make.',
+        ],
+      },
     ],
   },
   {
@@ -48,8 +73,9 @@ export const channels = [
     label: 'Blog',
     title: 'Blog',
     subtitle: 'What I did and learned each semester.',
+    moreNote: 'More semesters are on the way.', // shown while some posts are still unwritten
     // One post per semester, newest first.
-    // A post with a `body` (a list of paragraphs) opens as its own page; the others say "coming soon" when clicked.
+    // A post with a `body` (a list of paragraphs) opens as its own page; the others stay hidden until you write them.
     posts: [
       { date: 'SPRING 2027', title: 'New Chapter', href: '#' },
       { date: 'FALL 2026', title: 'Vibe Coding', href: '#' },
@@ -79,7 +105,7 @@ export const channels = [
     label: 'Resume',
     title: 'Resume',
     subtitle: 'Experience, education and skills.',
-    // Put your PDF next to index.html and set href to its file name, e.g. 'resume.pdf'.
+    // Put your PDF next to index.html and set href to its file name, e.g. '/resume.pdf'. The button shows up after that.
     download: { label: 'Download PDF', href: '#' },
     // Add jobs like: { when: 'Summer 2026', role: 'Software Intern', org: 'Company', points: ['What you did.'] }
     experience: [],
@@ -94,6 +120,7 @@ export const channels = [
   {
     num: 5,
     id: 'me',
+    path: 'about-me', // the page address: tommyhuynhnet.com/about-me/
     label: 'About Me',
     title: 'About Me',
     subtitle: 'Who I am, how to reach me and what I use.',
@@ -163,6 +190,7 @@ export const channels = [
   {
     num: 6,
     id: 'about',
+    path: 'about-site',
     type: 'about',
     label: 'About Site',
     title: 'About This Site',
@@ -173,7 +201,7 @@ export const channels = [
     how: [
       'Every button is a channel. You can also type a channel number on your keyboard.',
       'The ♪ button turns the music on or off. The music is made live by the page itself, not a recording.',
-      "Not every channel has a button. If you know me well enough, you might find one.",
+      "Not every channel has a button. One of them is a game (hint: the same digit twice), and one only opens if you know me well enough.",
     ],
     builtWith: [
       'Plain HTML, CSS and JavaScript, no frameworks',
@@ -190,6 +218,7 @@ export const channels = [
     ],
     // Newest first
     updates: [
+      { date: 'DEC 24, 2026', text: 'Real projects, a page address for every channel, and a game on a hidden channel.' },
       { date: 'DEC 24, 2026', text: 'Smoother fonts, and two new pets on the TV: Pixel the cat and Static the dog.' },
       { date: 'DEC 24, 2026', text: 'New layout: channel buttons on the side, and an About Me channel.' },
       { date: 'DEC 20, 2026', text: 'New song, Midnight Signal: acid jazz in the spirit of Persona 5. Pixel cat and dog moved in.' },
@@ -197,6 +226,18 @@ export const channels = [
       { date: 'DEC 20, 2026', text: 'Went live at tommyhuynhnet.com.' },
       { date: 'DEC 19, 2026', text: 'Built the TV: channels, blog, resume and a hidden channel.' },
     ],
+  },
+];
+
+// Channels without a button. Type the number to find them.
+export const hiddenChannels = [
+  {
+    num: 88,
+    id: 'signal',
+    type: 'game',
+    label: 'Signal Chase',
+    title: 'Signal Chase',
+    subtitle: 'The antenna fell off. Help Pixel catch the signal before the static takes over.',
   },
 ];
 

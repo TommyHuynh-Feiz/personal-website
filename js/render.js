@@ -1,13 +1,14 @@
 // Turns the data in content.js into the HTML shown on each channel.
 // Text comes from your own content.js, so it may contain HTML.
 
-import { channels } from './content.js';
+import { profile, channels } from './content.js';
 import { ICON, LOGO } from './icons.js';
 import { VOID } from './void.js';
 
 /* ================= helpers ================= */
 
 export const pad = (n) => String(n).padStart(2, '0');
+export const LOST = 404; // the "channel" for addresses that don't exist
 
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ESCAPES[c]);
@@ -23,6 +24,22 @@ const chips = (items) => `<div class="chips">${list(items, (s) => `<span class="
 // Blog posts: the address of a post comes from its date, e.g. FALL 2022 -> #blog/fall-2022
 export const postSlug = (p) => p.slug || String(p.date).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const isWritten = (p) => Boolean(p?.body?.length);
+const isReady = (p) => isWritten(p) || Boolean(p.href && p.href !== '#'); // has something to read
+
+// Every public channel has its own address: / is Home, /blog/ is the Blog, /blog/fall-2022/ is a post.
+export const pathOf = (ch, post) => (ch.id === 'home' ? '/' : `/${ch.path || ch.id}/${post ? `${post}/` : ''}`);
+
+/** Browser tab title and search description for a page. */
+export function pageInfo(ch, postId) {
+  const post = postId && ch.posts?.find((p) => postSlug(p) === postId);
+  if (post) return { title: `${post.title || post.date} · ${profile.name}`, description: plain(post.body[0]) };
+  if (ch.id === 'home') return { title: `${profile.name} · ${profile.role}`, description: profile.description };
+  return { title: `${ch.title} · ${profile.name}`, description: `${ch.subtitle} ${profile.description}` };
+}
+const plain = (html) => {
+  const t = String(html).replace(/<[^>]*>/g, '');
+  return t.length > 155 ? `${t.slice(0, 152).replace(/\s+\S*$/, '')}…` : t;
+};
 
 /* ================= shared pieces ================= */
 
@@ -48,7 +65,7 @@ const media = (it, ratio, icon, heading, body) => `
   <div class="card media">
     <div class="media-img" style="--ratio: ${ratio}">
       <span class="ph"><b>${it.emoji || icon}</b><small>ADD PHOTO</small></span>
-      ${it.img ? `<img src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy">` : ''}
+      ${it.img ? `<img src="${esc(it.img.replace(/^(?!\/|https?:)/, '/'))}" alt="${esc(it.name)}" loading="lazy">` : ''}
     </div>
     <div class="media-body"><h3>${heading}</h3>${body}</div>
   </div>`;
@@ -127,8 +144,7 @@ const channel = (id) => channels.find((c) => c.id === id);
 const pages = {
   home: (ch) => {
     const blog = channel('blog');
-    // projects show up here once they have a real description
-    const projects = channel('projects').items.filter((p) => p.text && p.text !== 'Description');
+    const projects = channel('projects').items;
     return `
     <div class="page home">
       <p class="kicker">${ch.kicker}</p>
@@ -143,12 +159,12 @@ const pages = {
       ${ch.now ? nowBox(ch.now) : ''}
       <section class="sec">
         ${secHead('Latest', 'blog', 'All posts')}
-        <div class="posts">${list(blog.posts.slice(0, 4), (p) => postRow(blog, p))}</div>
+        <div class="posts">${list(blog.posts.filter(isReady).slice(0, 4), (p) => postRow(blog, p))}</div>
       </section>
       ${projects.length ? `
       <section class="sec">
         ${secHead('Projects', 'projects', 'All projects')}
-        <div class="grid">${list(projects, projectCard)}</div>
+        <div class="grid">${list(projects, (p) => projectCard(p))}</div>
       </section>` : ''}
       <p class="tip">Tip: type a channel number on your keyboard to tune in</p>
     </div>`;
@@ -157,7 +173,7 @@ const pages = {
   projects: (ch) => `
     <div class="page">
       ${head(ch)}
-      <div class="grid">${list(ch.items, projectCard)}</div>
+      <div class="grid">${list(ch.items, (p) => projectCard(p, true))}</div>
     </div>`,
 
   blog: (ch, postId) => {
@@ -166,7 +182,8 @@ const pages = {
     return `
     <div class="page">
       ${head(ch)}
-      <div class="posts">${list(ch.posts, (p) => postRow(ch, p))}</div>
+      <div class="posts">${list(ch.posts.filter(isReady), (p) => postRow(ch, p, 'h2'))}</div>
+      ${ch.posts.every(isReady) ? '' : `<p class="tip">${ch.moreNote}</p>`}
     </div>`;
   },
 
@@ -213,7 +230,7 @@ const pages = {
       ${head(ch)}
       <h2 class="section-h">CHANNEL GUIDE</h2>
       <div class="guide">${list(channels, (c) =>
-        guideRow('button', `type="button" data-goto="${c.id}"`, `CH ${pad(c.num)} · ${esc(c.label.toUpperCase())}`, c.subtitle || 'Start here.')
+        guideRow('a', `href="${pathOf(c)}" data-goto="${c.id}"`, `CH ${pad(c.num)} · ${esc(c.label.toUpperCase())}`, c.subtitle || 'Start here.')
       )}</div>
       <h2 class="section-h">WHEN AND WHY</h2>
       ${list(ch.why, (t) => `<p class="lead">${t}</p>`)}
@@ -225,6 +242,25 @@ const pages = {
       ${bullets(ch.credits)}
       <h2 class="section-h">UPDATES</h2>
       <ul class="log">${list(ch.updates, (u) => `<li><time>${u.date}</time><span>${u.text}</span></li>`)}</ul>
+    </div>`,
+
+  // hidden channel: the game itself is js/game.js
+  game: (ch) => `
+    <div class="page">
+      ${head(ch)}
+      <div class="game" data-game>
+        <canvas class="game-screen" role="img" aria-label="Signal Chase game screen"></canvas>
+        <p class="game-hud"></p>
+        <div class="game-cover">
+          <p class="game-msg" aria-live="polite"></p>
+          <button class="btn" type="button" data-play>▶ Play</button>
+        </div>
+      </div>
+      <ul class="points">
+        <li><b>Move:</b> arrow keys, A and D, or drag on the screen.</li>
+        <li><b>Catch</b> the yellow signal. <b>Dodge</b> the red static. Three hits and the picture is gone.</li>
+        <li><b>Catch the ball</b> and Static the dog runs in to clear the screen.</li>
+      </ul>
     </div>`,
 
   // private room
@@ -248,28 +284,36 @@ const pages = {
     mediaPage(ch, (m) => media(m, '2 / 3', '🎬', `${m.name}${m.year ? ` <span class="year">(${m.year})</span>` : ''}`, stars(m.rating))),
 };
 
-const projectCard = (p) => `
-  <a class="card" href="${esc(p.href || '#')}"${ext(p.href)}>
-    <h3>${p.title}</h3>
+// Home shows the short card; the Projects channel shows the full one with points and links
+const projectCard = (p, full = false) => {
+  const h = full ? 'h2' : 'h3'; // heading levels must not skip a step
+  const body = `
+    <${h}>${p.title}</${h}>
+    ${p.status ? `<p class="status">${p.status}</p>` : ''}
     <p>${p.text}</p>
-    ${p.tags?.length ? `<div class="tags">${list(p.tags, (t) => `<span class="tag">${t}</span>`)}</div>` : ''}
-  </a>`;
+    ${full && p.points?.length ? bullets(p.points) : ''}
+    ${p.tags?.length ? `<div class="tags">${list(p.tags, (t) => `<span class="tag">${t}</span>`)}</div>` : ''}`;
+  if (!full) return `<a class="card" href="${pathOf(channel('projects'))}" data-goto="projects">${body}</a>`;
+  return `<article class="card full">${body}
+    ${p.links?.length ? `<div class="card-links">${list(p.links, projectLink)}</div>` : ''}
+  </article>`;
+};
+const projectLink = (l) =>
+  l.goto
+    ? `<a class="sec-link" href="${pathOf(channel(l.goto))}" data-goto="${l.goto}">${l.label}</a>`
+    : `<a class="sec-link" href="${esc(l.href)}"${ext(l.href)}>${l.label}</a>`;
 
-// a row in the blog list: written posts open on their own page, the others say "coming soon"
-const postRow = (ch, p) =>
-  isWritten(p)
-    ? `
-    <a class="post" href="#${ch.id}/${postSlug(p)}" data-post="${postSlug(p)}">
+// a row in the blog list: posts written here open on their own page, the others link out
+const postRow = (ch, p, h = 'h3') => {
+  const slug = postSlug(p);
+  const link = isWritten(p) ? `href="${pathOf(ch, slug)}" data-goto="${ch.id}" data-open="${slug}"` : `href="${esc(p.href)}"${ext(p.href)}`;
+  return `
+    <a class="post" ${link}>
       <time>${p.date}</time>
-      <div><h3>${p.title || p.date}</h3></div>
+      <div><${h}>${p.title || p.date}</${h}>${p.text ? `<p>${p.text}</p>` : ''}</div>
       <span class="go">▶</span>
-    </a>`
-    : `
-    <a class="post" href="${esc(p.href || '#')}"${ext(p.href)}>
-      <time>${p.date}</time>
-      <div>${p.title ? `<h3>${p.title}</h3>` : ''}${p.text ? `<p>${p.text}</p>` : ''}</div>
-      ${p.href && p.href !== '#' ? '<span class="go">▶</span>' : '<span class="soon">Soon</span>'}
     </a>`;
+};
 
 const postPage = (ch, p) => `
   <div class="page post-page">
@@ -279,16 +323,16 @@ const postPage = (ch, p) => `
     <div class="post-body">${list(p.body, (para) => `<p>${para}</p>`)}</div>
   </div>`;
 
-// a real download once the PDF is set in content.js, otherwise a button that says it's missing
-const downloadButton = (d) => {
-  if (!d) return '';
-  if (d.href && d.href !== '#') return `<a class="btn" href="${esc(d.href)}" download>${d.label}</a>`;
-  return `<button class="btn" type="button" data-placeholder="pdf">${d.label}</button>`;
-};
+// shows up once the PDF is set in content.js
+const downloadButton = (d) => (d?.href && d.href !== '#' ? `<a class="btn" href="${esc(d.href)}" download>${d.label}</a>` : '');
 
 const noSignal = (num) => `
   <div class="nosig">
-    <div class="nosig-box">NO SIGNAL<small>Nothing on CH ${pad(num)}. Try another number.</small></div>
+    <div class="nosig-box">
+      <h1>NO SIGNAL</h1>
+      <p>${num === LOST ? 'There is no page at this address.' : `Nothing on CH ${pad(num)}. Try another number.`}</p>
+      <a class="btn" href="/" data-goto="home">Back to Home</a>
+    </div>
   </div>`;
 
 /* ================= what main.js calls ================= */

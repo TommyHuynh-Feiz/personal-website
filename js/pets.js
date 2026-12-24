@@ -1,7 +1,7 @@
 // Pixel the cat (yellow scarf) and Static the dog (red scarf) sit on top of the TV's button panel. Click one to say hi.
 // Each sprite is a 16x16 grid: one letter per pixel, '.' is empty. Colors are in `colors`.
 
-const SPRITES = {
+export const SPRITES = {
   cat: {
     label: 'Pet Pixel the cat',
     says: 'meow!',
