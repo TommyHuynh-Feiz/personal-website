@@ -293,6 +293,9 @@ button { font: inherit; color: inherit; }
 .tv.powered .ch-btn[aria-current="true"] .led { background: var(--yellow); box-shadow: 0 0 8px var(--yellow); }
 @keyframes btn-in { from { opacity: 0; translate: 0 10px; } }
 
+/* short intro and contact icons: only in the side panel (see section 16) */
+.bio, .socials { display: none; }
+
 /* right side: ♪ button, channel display, power light and power button */
 .controls { grid-area: controls; display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
 
@@ -562,16 +565,41 @@ button { font: inherit; color: inherit; }
 
 /* ================= 7. Home ================= */
 
-.home .title.big { font-size: clamp(56px, 9vw, 120px); }
+.home .title.big { font-size: clamp(56px, 8vw, 104px); }
 
-/* dashboard of small boxes */
-.dash {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
-  max-width: 1040px;
-  margin-top: 44px;
+/* timeline on the left, RIGHT NOW box on the right */
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) 270px; align-items: start; gap: 40px; margin-top: 48px; }
+.intro .box { margin-top: 14px; }
+.intro-h { margin: 0 0 18px; font-family: var(--pixel); font-weight: 400; font-size: 30px; line-height: 1; }
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 16px; padding-bottom: 20px; }
+.timeline time { font-family: var(--pixel); font-size: 20px; line-height: 1.3; color: var(--dim); }
+.timeline p { margin: 0; font-size: 15px; line-height: 1.7; text-wrap: pretty; }
+.timeline b, .timeline a { font-weight: 600; color: var(--yellow); }
+.timeline a { text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.timeline a:hover { color: var(--white); }
+
+/* sections below: big title with a small button next to it */
+.sec { margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--line); }
+.sec-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-bottom: 18px; }
+.sec-head h2 { margin: 0; font-family: var(--pixel); font-weight: 400; font-size: 46px; line-height: 1; }
+.sec-link {
+  padding: 8px 14px;
+  border: 2px solid var(--line);
+  cursor: pointer;
+  background: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.15s, color 0.15s;
 }
+.sec-link:hover { color: var(--black); background: var(--yellow); }
+.sec .posts { margin-top: 0; border-top: 0; }
+.sec .post { padding: 14px 4px; }
+.sec .post:hover { padding-left: 14px; }
+.sec .post:last-child { border-bottom: 0; }
+.sec .grid { margin-top: 0; }
+.sec .card:only-child { grid-column: 1 / -1; }
+
 .box {
   position: relative;
   padding: 30px 20px 18px;
@@ -579,7 +607,6 @@ button { font: inherit; color: inherit; }
   background: var(--ink);
   box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.6);
 }
-.box.wide { grid-column: 1 / -1; }
 .box-h {
   position: absolute;
   top: -14px;
@@ -595,38 +622,13 @@ button { font: inherit; color: inherit; }
   transform: skewX(-10deg);
 }
 .box-foot { margin: 14px 0 0; font-size: 13px; color: var(--dim); }
-.box-link {
-  margin-top: 6px;
-  padding: 10px 0;
-  border: 0;
-  cursor: pointer;
-  background: none;
-  font: 600 13px var(--mono);
-  letter-spacing: 0.1em;
-  color: var(--yellow);
-}
-.box-link:hover { color: var(--white); }
 
 /* RIGHT NOW */
 .now { margin: 0; }
-.now div { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.now div { display: grid; gap: 2px; padding: 9px 0; border-bottom: 1px solid var(--line); }
 .now div:last-child { border-bottom: 0; }
 .now dt { font-family: var(--pixel); font-size: 22px; line-height: 1.1; color: var(--yellow); }
 .now dd { margin: 0; font-size: 14px; line-height: 1.55; }
-
-/* LATEST POST */
-.latest {
-  display: block;
-  padding: 12px 14px;
-  color: inherit;
-  text-decoration: none;
-  background: rgba(246, 244, 240, 0.05);
-  transition: background 0.15s;
-}
-.latest:hover { background: var(--red); }
-.latest time { font-family: var(--pixel); font-size: 20px; color: var(--yellow); }
-.latest h3 { margin: 4px 0 8px; font-family: var(--pixel); font-weight: 400; font-size: 30px; line-height: 1; }
-.latest .more { font-size: 13px; font-weight: 600; letter-spacing: 0.1em; }
 
 /* NOW PLAYING: the player without its own frame */
 .player.mini { max-width: none; margin-top: 0; padding: 0; gap: 16px; border: 0; background: none; box-shadow: none; }
@@ -1133,9 +1135,61 @@ button { font: inherit; color: inherit; }
 }
 
 @media (max-width: 900px) {
-  .dash { grid-template-columns: 1fr; }
   .channels { gap: 6px; }
   .ch-btn { gap: 6px; padding: 10px 8px 9px; letter-spacing: 0.06em; }
+}
+
+/* PC: the button panel stands on the left side of the TV, like a sidebar */
+@media (min-width: 820px) and (min-height: 600px) {
+  .tv { flex-direction: row-reverse; gap: 12px; padding: 12px; }
+  .screen-rim { min-width: 0; }
+  .panel {
+    flex: none;
+    width: 224px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr auto;
+    grid-template-areas: "brand" "bio" "channels" "socials" "controls";
+    align-items: start;
+    gap: 0;
+    padding: 6px 4px 0 8px;
+  }
+  .brand { display: flex; padding: 6px 0 14px; }
+  .grille { order: 1; margin-left: auto; }
+  .bio {
+    grid-area: bio;
+    display: block;
+    margin: 0;
+    padding: 14px 0;
+    border: solid var(--line);
+    border-width: 1px 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--dim);
+  }
+  .channels { flex-direction: column; gap: 7px; padding-top: 14px; }
+  .ch-btn { gap: 10px; min-height: 38px; padding: 8px 12px 7px; letter-spacing: 0.1em; }
+  .ch-btn .num { display: inline; }
+
+  /* contact icons sit at the bottom, with room for the pets below them */
+  .socials { grid-area: socials; align-self: end; display: flex; justify-content: space-between; padding-bottom: 56px; }
+  .socials a { display: grid; place-items: center; width: 36px; height: 36px; color: var(--dim); transition: color 0.15s; }
+  .socials a:hover { color: var(--yellow); }
+  .socials svg { width: 20px; height: 20px; }
+
+  .controls { justify-content: space-between; gap: 8px; padding: 14px 0 6px; border-top: 2px solid #050505; }
+  .pets { position: relative; grid-area: controls; align-self: start; }
+  .pet { bottom: -1px; }
+  .pet.cat { left: 6px; }
+  .pet.dog { right: 6px; }
+  .keypad { left: 6px; right: auto; bottom: 76px; transform-origin: bottom left; }
+}
+@media (min-width: 820px) and (min-height: 600px) and (max-height: 700px) {
+  .bio { display: none; }
+}
+
+/* the timeline needs a wide screen to fit next to the box */
+@media (max-width: 1100px) {
+  .intro { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
 
 /* phones */
@@ -1175,7 +1229,7 @@ button { font: inherit; color: inherit; }
   .pet.dog { right: 6px; }
 
   /* pages: stack the columns */
-  .now div { grid-template-columns: 76px 1fr; }
+  .timeline li { grid-template-columns: 1fr; gap: 2px; }
   .post { grid-template-columns: 1fr; gap: 4px; }
   .post .go { display: none; }
   .job { grid-template-columns: 1fr; gap: 4px; }

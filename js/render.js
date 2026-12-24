@@ -100,52 +100,53 @@ const nowBox = (now) => `
     <p class="box-foot">Last updated ${now.updated}</p>
   </section>`;
 
-// the newest semester on the Blog (its top row), written yet or not
-const latestBox = (post) => {
-  const link = isWritten(post)
-    ? `<a class="latest" href="#blog/${postSlug(post)}" data-goto="blog" data-open="${postSlug(post)}">`
-    : '<a class="latest" href="#">';
-  return `
-  <section class="box">
-    <h2 class="box-h">LATEST POST</h2>
-    ${link}
-      <time>${post.date}</time>
-      <h3>${post.title || post.date}</h3>
-      <span class="more">${isWritten(post) ? 'Read it ▶' : 'Coming soon'}</span>
-    </a>
-    <button class="box-link" type="button" data-goto="blog">All posts ▶</button>
-  </section>`;
-};
+// a section title with a small button next to it
+const secHead = (title, goto, label) => `
+  <div class="sec-head">
+    <h2>${title}</h2>
+    ${goto ? `<button class="sec-link" type="button" data-goto="${goto}">${label}</button>` : ''}
+  </div>`;
 
-const musicBox = () => `
-  <section class="box wide">
-    <h2 class="box-h">NOW PLAYING</h2>
-    ${player('player mini')}
-    <p class="box-foot">Music starts off. Press ▶ or the ♪ button to turn it on.</p>
-  </section>`;
+const channel = (id) => channels.find((c) => c.id === id);
 
 /* ================= pages, by channel type ================= */
 
 const pages = {
   home: (ch) => {
-    const latest = channels.find((c) => c.id === 'blog')?.posts[0];
+    const blog = channel('blog');
+    // projects show up here once they have a real description
+    const projects = channel('projects').items.filter((p) => p.text && p.text !== 'Description');
     return `
     <div class="page home">
-      <section class="hero">
-        <p class="kicker">${ch.kicker}</p>
-        <h1 class="title big">${ch.title}</h1>
-        <p class="lead">${ch.intro}</p>
-        <ul class="facts">${list(ch.facts, (f) => `<li>${f}</li>`)}</ul>
-        <div class="actions">
-          <button class="btn" type="button" data-goto="resume">▶ Watch my resume</button>
-          <button class="btn ghost" type="button" data-goto="projects">See projects</button>
-        </div>
-      </section>
-      <div class="dash">
-        ${ch.now ? nowBox(ch.now) : ''}
-        ${latest ? latestBox(latest) : ''}
-        ${musicBox()}
+      <p class="kicker">${ch.kicker}</p>
+      <h1 class="title big">${ch.title}</h1>
+      <p class="lead">${ch.intro}</p>
+      <ul class="facts">${list(ch.facts, (f) => `<li>${f}</li>`)}</ul>
+      <div class="actions">
+        <button class="btn" type="button" data-goto="resume">▶ Watch my resume</button>
+        <button class="btn ghost" type="button" data-goto="projects">See projects</button>
       </div>
+      <div class="intro">
+        <section>
+          <h2 class="intro-h">A brief timeline</h2>
+          <ol class="timeline">${list(ch.timeline, (t) => `<li><time>${t.when}</time><p>${t.text}</p></li>`)}</ol>
+        </section>
+        ${ch.now ? nowBox(ch.now) : ''}
+      </div>
+      <section class="sec">
+        ${secHead('Latest', 'blog', 'All posts')}
+        <div class="posts">${list(blog.posts.slice(0, 4), (p) => postRow(blog, p))}</div>
+      </section>
+      ${projects.length ? `
+      <section class="sec">
+        ${secHead('Projects', 'projects', 'All projects')}
+        <div class="grid">${list(projects, projectCard)}</div>
+      </section>` : ''}
+      <section class="sec">
+        ${secHead('Now playing')}
+        ${player('player mini')}
+        <p class="box-foot">Music starts off. Press ▶ or the ♪ button to turn it on.</p>
+      </section>
       <p class="tip">Tip: type a channel number on your keyboard to tune in</p>
     </div>`;
   },
@@ -153,15 +154,7 @@ const pages = {
   projects: (ch) => `
     <div class="page">
       ${head(ch)}
-      <div class="grid">${list(
-        ch.items,
-        (p) => `
-        <a class="card" href="${esc(p.href || '#')}"${ext(p.href)}>
-          <h3>${p.title}</h3>
-          <p>${p.text}</p>
-          ${p.tags?.length ? `<div class="tags">${list(p.tags, (t) => `<span class="tag">${t}</span>`)}</div>` : ''}
-        </a>`
-      )}</div>
+      <div class="grid">${list(ch.items, projectCard)}</div>
     </div>`,
 
   blog: (ch, postId) => {
@@ -244,6 +237,13 @@ const pages = {
     mediaPage(ch, (m) => media(m, '2 / 3', '🎬', `${m.name}${m.year ? ` <span class="year">(${m.year})</span>` : ''}`, stars(m.rating))),
 };
 
+const projectCard = (p) => `
+  <a class="card" href="${esc(p.href || '#')}"${ext(p.href)}>
+    <h3>${p.title}</h3>
+    <p>${p.text}</p>
+    ${p.tags?.length ? `<div class="tags">${list(p.tags, (t) => `<span class="tag">${t}</span>`)}</div>` : ''}
+  </a>`;
+
 // a row in the blog list: written posts open on their own page, the others say "coming soon"
 const postRow = (ch, p) =>
   isWritten(p)
@@ -293,6 +293,10 @@ export function renderChannel(ch, num, postId) {
     vhs: isWelcome,
   };
 }
+
+/** Small contact icons for the side panel. */
+export const renderSocials = () =>
+  list(channel('contact').links, (l) => `<a href="${esc(l.href)}"${ext(l.href)} aria-label="${esc(l.label)}" title="${esc(l.value)}">${LOGO[l.icon] || ''}</a>`);
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 

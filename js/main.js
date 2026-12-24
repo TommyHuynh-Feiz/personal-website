@@ -1,5 +1,5 @@
 import { profile, channels, privateRoom } from './content.js';
-import { renderChannel, renderGate, pad } from './render.js';
+import { renderChannel, renderGate, renderSocials, pad } from './render.js';
 import * as music from './music.js';
 import { mountEmbers } from './embers.js';
 import { mountPets } from './pets.js';
@@ -53,6 +53,8 @@ let cleanup = null; // stops timers of the current page
 
 document.title = `${profile.name} · ${profile.role}`;
 $('#brand-name').textContent = profile.brand;
+$('#bio').textContent = profile.bio;
+$('#socials').innerHTML = renderSocials();
 music.mountButton($('#music-btn'));
 mountPets(panel);
 const showPanel = setupPhone({ tv, panel, content });

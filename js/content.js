@@ -5,6 +5,8 @@ export const profile = {
   name: 'Tommy',
   role: 'Software Engineering Student',
   brand: 'TOMMY', // printed on the TV frame like a brand logo
+  // short intro in the side panel (PC only)
+  bio: "I'm Tommy, a software engineering student at KSU. This TV is my corner of the internet.",
 };
 
 // Channels in button order. `num` is the number you type on the keypad.
@@ -17,6 +19,13 @@ export const channels = [
     title: 'Hello World',
     intro: "Hi! I'm Tommy, a 4th-year Software Engineering student at Kennesaw State University (KSU), passionate about technology, software development, and artificial intelligence.",
     facts: ['United States', 'Kennesaw State University', 'Open to internships'],
+    // `when` and `text` for each step, oldest first. The text can have links.
+    timeline: [
+      { when: '2020 – 2024', text: '<b>High school</b> at Paul Duke STEM. Honors graduate.' },
+      { when: 'Fall 2022', text: '<a href="#blog/fall-2022">First CS class</a>: AP Computer Science Principles, in JavaScript. This is where it all started.' },
+      { when: '2024 – 2027', text: '<a href="#resume">Software Engineering</a> at Kennesaw State University, working toward my bachelor’s degree.' },
+      { when: 'Now', text: 'Looking for an internship. <a href="#contact">Say hi</a>.' },
+    ],
     // The "Right now" box. Change these whenever things change, and update the date.
     now: {
       updated: 'December 2026',
@@ -37,7 +46,7 @@ export const channels = [
       { title: 'Project One', text: 'Description', tags: ['React', 'Node'], href: '#' },
       { title: 'Project Two', text: 'Description', tags: ['Python', 'Data'], href: '#' },
       { title: 'Project Three', text: 'Description', tags: ['Design'], href: '#' },
-      { title: 'This TV', text: 'Description', tags: ['HTML', 'CSS', 'JS'], href: '#' },
+      { title: 'This TV', text: 'My personal website as a retro TV: channels to flip through, a hidden room, and music the browser plays live.', tags: ['HTML', 'CSS', 'JS'], href: '#' },
     ],
   },
   {
@@ -129,10 +138,12 @@ export const channels = [
       'Fonts: VT323 and IBM Plex Mono, from Google Fonts',
       'Colors inspired by Persona 5 Royal',
       'Home page idea inspired by <a href="https://mistakemp4.neocities.org/" target="_blank" rel="noopener">mistakemp4</a>',
+      'Side panel and timeline layout inspired by <a href="https://www.taniarascia.com/" target="_blank" rel="noopener">Tania Rascia</a>',
       'Album, game and movie pictures belong to their owners',
     ],
     // Newest first
     updates: [
+      { date: 'DEC 24, 2026', text: 'New layout: channel buttons on the side, and a timeline on Home.' },
       { date: 'DEC 20, 2026', text: 'New song, Midnight Signal: acid jazz in the spirit of Persona 5. Pixel cat and dog moved in.' },
       { date: 'DEC 20, 2026', text: 'New dashboard Home and this About Site channel.' },
       { date: 'DEC 20, 2026', text: 'Went live at tommyhuynhnet.com.' },
