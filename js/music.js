@@ -224,7 +224,7 @@ export function mountButton(btn) {
   });
 }
 
-/** A music player card (Home's NOW PLAYING box, the private room's home). Returns a function that removes it. */
+/** A music player card (side panel, Home's NOW PLAYING box, the private room's home). Returns a function that removes it. */
 export function mountPlayer(el) {
   const q = (s) => el.querySelector(s);
   const title = q('[data-title]');

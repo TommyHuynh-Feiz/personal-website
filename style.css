@@ -293,8 +293,8 @@ button { font: inherit; color: inherit; }
 .tv.powered .ch-btn[aria-current="true"] .led { background: var(--yellow); box-shadow: 0 0 8px var(--yellow); }
 @keyframes btn-in { from { opacity: 0; translate: 0 10px; } }
 
-/* short intro and contact icons: only in the side panel (see section 16) */
-.bio, .socials { display: none; }
+/* short intro, music player and contact icons: only in the side panel (see section 16) */
+.bio, .side-player, .socials { display: none; }
 
 /* right side: ♪ button, channel display, power light and power button */
 .controls { grid-area: controls; display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
@@ -1131,15 +1131,15 @@ button { font: inherit; color: inherit; }
 }
 
 /* PC: the button panel stands on the left side of the TV, like a sidebar */
-@media (min-width: 820px) and (min-height: 600px) {
+@media (min-width: 820px) and (min-height: 660px) {
   .tv { flex-direction: row-reverse; gap: 12px; padding: 12px; }
   .screen-rim { min-width: 0; }
   .panel {
     flex: none;
     width: 224px;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto auto 1fr auto;
-    grid-template-areas: "brand" "bio" "channels" "socials" "controls";
+    grid-template-rows: auto auto auto auto 1fr auto;
+    grid-template-areas: "brand" "bio" "channels" "player" "socials" "controls";
     align-items: start;
     gap: 0;
     padding: 6px 4px 0 8px;
@@ -1161,6 +1161,35 @@ button { font: inherit; color: inherit; }
   .ch-btn { gap: 10px; min-height: 38px; padding: 8px 12px 7px; letter-spacing: 0.1em; }
   .ch-btn .num { display: inline; }
 
+  /* music player: record and song name, then the bar, then the buttons between the two times */
+  .home .music-box { display: none; }
+  .side-player { grid-area: player; display: block; margin-top: 14px; }
+  .private .side-player { display: none; } /* the private room's home has its own */
+  .side-player .player {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    grid-template-areas: "disc title title" "disc artist artist" "bar bar bar" "from buttons to";
+    gap: 0 10px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .side-player .player-info, .side-player .np-time { display: contents; }
+  .side-player .np-label { display: none; }
+  .side-player .disc { grid-area: disc; width: 44px; }
+  .side-player .np-title { grid-area: title; align-self: end; margin: 0; font-size: 24px; }
+  .side-player .np-artist { grid-area: artist; margin: 0; font-size: 12px; }
+  .side-player .np-bar { grid-area: bar; height: 5px; margin-top: 10px; }
+  .side-player .np-time span { align-self: center; margin-top: 10px; font-family: var(--pixel); font-size: 17px; color: var(--dim); }
+  .side-player [data-elapsed] { grid-area: from; }
+  .side-player [data-duration] { grid-area: to; text-align: right; }
+  .side-player .np-controls { grid-area: buttons; justify-content: center; gap: 4px; margin-top: 10px; }
+  .side-player .np-btn { width: 30px; height: 28px; }
+  .side-player .np-play { width: 38px; }
+  .side-player .np-btn svg { width: 13px; height: 13px; }
+
   /* contact icons sit at the bottom, with room for the pets below them */
   .socials { grid-area: socials; align-self: end; display: flex; justify-content: space-between; padding-bottom: 56px; }
   .socials a { display: grid; place-items: center; width: 36px; height: 36px; color: var(--dim); transition: color 0.15s; }
@@ -1174,7 +1203,7 @@ button { font: inherit; color: inherit; }
   .pet.dog { right: 6px; }
   .keypad { left: 6px; right: auto; bottom: 76px; transform-origin: bottom left; }
 }
-@media (min-width: 820px) and (min-height: 600px) and (max-height: 700px) {
+@media (min-width: 820px) and (min-height: 660px) and (max-height: 790px) {
   .bio { display: none; }
 }
 

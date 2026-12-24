@@ -67,8 +67,8 @@ const stars = (n) => {
     </div>`;
 };
 
-// the music player card (Home's NOW PLAYING box and the private room's home)
-const player = (cls) => `
+/** The music player: in the side panel on PC, in Home's NOW PLAYING box on phones, and on the private room's home. */
+export const player = (cls) => `
   <div class="${cls}" data-player>
     <div class="disc" aria-hidden="true"></div>
     <div class="player-info">
@@ -104,8 +104,9 @@ const nowBox = (now) => `
     ${nowList(now)}
   </section>`;
 
+// phones and small windows only: on PC the player is in the side panel
 const musicBox = () => `
-  <section class="box">
+  <section class="box music-box">
     <h2 class="box-h">NOW PLAYING</h2>
     ${player('player mini')}
     <p class="box-foot">Music starts off. Press ▶ or the ♪ button to turn it on.</p>

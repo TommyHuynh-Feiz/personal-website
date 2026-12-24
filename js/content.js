@@ -6,7 +6,7 @@ export const profile = {
   role: 'Software Engineering Student',
   brand: 'TOMMY', // printed on the TV frame like a brand logo
   // short intro in the side panel (PC only)
-  bio: "I'm Tommy, a software engineering student. This is a website with the idea of a TV, take your time to explore around.",
+  bio: "I'm Tommy, a software engineering student. This website is built around the idea of a TV, so take your time and explore.",
 };
 
 // Channels in button order. `num` is the number you type on the keypad.
@@ -58,7 +58,7 @@ export const channels = [
       { date: 'FALL 2025', title: 'Software Engineering Grind', href: '#' },
       { date: 'SUMMER 2025', title: 'Travel 2', href: '#' },
       { date: 'SPRING 2025', title: 'Best Semester', href: '#' },
-      { date: 'FALL 2024', title: 'University CS and the Beginning of AI Era', href: '#' },
+      { date: 'FALL 2024', title: 'University CS and the Beginning of the AI Era', href: '#' },
       { date: 'SUMMER 2024', title: 'Unity Game', href: '#' },
       { date: 'SPRING 2024', title: 'Graduation', href: '#' },
       { date: 'FALL 2023', title: 'That One Guy Brought Me Into CS', href: '#' },
@@ -68,7 +68,7 @@ export const channels = [
         date: 'FALL 2022',
         title: 'Beginning of Learning CS',
         body: [
-          "Fall 2022, my first AP class was AP Computer Science Principles. I was in the last year where they taught JavaScript instead of Python like nowadays. I did so many school projects, and I think it was the first time I got interested in CS. I always wanted to work in tech but didn't know where to start, so this class is where all things started.",
+          "In Fall 2022, my first AP class was AP Computer Science Principles. I was in the last year that was taught JavaScript instead of Python, which they teach nowadays. I did so many school projects, and I think it was the first time I got interested in CS. I had always wanted to work in tech but didn't know where to start, so this class is where it all started.",
         ],
       },
     ],
@@ -123,7 +123,7 @@ export const channels = [
     title: 'About This Site',
     subtitle: 'How and why this TV exists.',
     why: [
-      "I wanted to started my personal website since 2025, but I don't have any idea to create one until early December 2026. I wanted the website to have everything work related about me but also a own little playground on the internet. The idea behind a TV was from my favorite game Persona 4 Golden and the color theme set like Persona 5 Royal.",
+      "I had wanted to start my personal website since 2025, but I didn't have an idea for it until early December 2026. I wanted the website to have everything work-related about me, but also to be my own little playground on the internet. The idea of a TV came from my favorite game, Persona 4 Golden, and the color theme is based on Persona 5 Royal.",
     ],
     how: [
       'Every button is a channel. You can also type a channel number on your keyboard.',
@@ -164,9 +164,9 @@ export const privateRoom = {
     num: 67, // type this number to tune in
     label: '???',
     title: '???',
-    subtitle: 'Hmmm, what a mysterious channel',
+    subtitle: 'Hmmm, what a mysterious channel.',
     question: 'What is my birthday?',
-    note: 'Everyone is welcome as long as you know me well enough',
+    note: 'Everyone is welcome, as long as you know me well enough.',
   },
   channels: [
     {
@@ -176,7 +176,7 @@ export const privateRoom = {
       type: 'welcome',
       title: 'Welcome in',
       subtitle: 'Looks like you know me well enough.',
-      text: "Hello, it's me Tommy, this is my lovely corner on the internet where I put everything I like in it.",
+      text: "Hello, it's me, Tommy. This is my lovely corner of the internet, where I put everything I like.",
     },
     // Pictures go in the img folder next to index.html. Until a picture is there, a placeholder shows.
     {

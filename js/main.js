@@ -1,5 +1,5 @@
 import { profile, channels, privateRoom } from './content.js';
-import { renderChannel, renderGate, renderSocials, pad } from './render.js';
+import { renderChannel, renderGate, renderSocials, player, pad } from './render.js';
 import * as music from './music.js';
 import { mountEmbers } from './embers.js';
 import { mountPets } from './pets.js';
@@ -55,6 +55,8 @@ document.title = `${profile.name} · ${profile.role}`;
 $('#brand-name').textContent = profile.brand;
 $('#bio').textContent = profile.bio;
 $('#socials').innerHTML = renderSocials();
+$('#side-player').innerHTML = player('player');
+music.mountPlayer($('#side-player .player'));
 music.mountButton($('#music-btn'));
 mountPets(panel);
 const showPanel = setupPhone({ tv, panel, content });
@@ -165,8 +167,8 @@ function startPageTimers() {
   const stops = [];
   const viz = backdrop.querySelector('.viz');
   if (viz) stops.push(music.mountVisualizer(viz));
-  const player = content.querySelector('[data-player]');
-  if (player) stops.push(music.mountPlayer(player));
+  const card = content.querySelector('[data-player]');
+  if (card) stops.push(music.mountPlayer(card));
   return () => stops.forEach((stop) => stop());
 }
 
