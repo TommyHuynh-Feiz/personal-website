@@ -28,7 +28,7 @@ const isWritten = (p) => Boolean(p?.body?.length);
 // kicker, title and subtitle at the top of a page
 const head = (ch) => `
   <p class="kicker">CH ${pad(ch.num)} · ${esc(ch.label.toUpperCase())}</p>
-  <h2 class="title">${ch.title}</h2>
+  <h1 class="title">${ch.title}</h1>
   ${ch.subtitle ? `<p class="sub">${ch.subtitle}</p>` : ''}`;
 
 // a resume entry (job or school)
@@ -181,13 +181,13 @@ const pages = {
         ${downloadButton(ch.download)}
         <button class="btn ghost" type="button" data-goto="contact">Contact me</button>
       </div>
-      <h3 class="section-h">EXPERIENCE</h3>
+      <h2 class="section-h">EXPERIENCE</h2>
       ${ch.experience?.length ? list(ch.experience, job) : `<p class="note">${ch.experienceNote || ''}</p>`}
-      <h3 class="section-h">EDUCATION</h3>
+      <h2 class="section-h">EDUCATION</h2>
       ${list(ch.education, job)}
-      <h3 class="section-h">SKILLS</h3>
+      <h2 class="section-h">SKILLS</h2>
       ${chips(ch.skills)}
-      ${ch.languages?.length ? `<h3 class="section-h">LANGUAGES</h3>${chips(ch.languages)}` : ''}
+      ${ch.languages?.length ? `<h2 class="section-h">LANGUAGES</h2>${chips(ch.languages)}` : ''}
     </div>`,
 
   contact: (ch) => `
@@ -207,19 +207,19 @@ const pages = {
   about: (ch) => `
     <div class="page about">
       ${head(ch)}
-      <h3 class="section-h">CHANNEL GUIDE</h3>
+      <h2 class="section-h">CHANNEL GUIDE</h2>
       <div class="guide">${list(channels, (c) =>
         guideRow('button', `type="button" data-goto="${c.id}"`, `CH ${pad(c.num)} · ${esc(c.label.toUpperCase())}`, c.subtitle || 'Start here.')
       )}</div>
-      <h3 class="section-h">WHEN AND WHY</h3>
+      <h2 class="section-h">WHEN AND WHY</h2>
       ${list(ch.why, (t) => `<p class="lead">${t}</p>`)}
-      <h3 class="section-h">HOW IT WORKS</h3>
+      <h2 class="section-h">HOW IT WORKS</h2>
       ${bullets(ch.how)}
-      <h3 class="section-h">BUILT WITH</h3>
+      <h2 class="section-h">BUILT WITH</h2>
       ${bullets(ch.builtWith)}
-      <h3 class="section-h">CREDITS</h3>
+      <h2 class="section-h">CREDITS</h2>
       ${bullets(ch.credits)}
-      <h3 class="section-h">UPDATES</h3>
+      <h2 class="section-h">UPDATES</h2>
       <ul class="log">${list(ch.updates, (u) => `<li><time>${u.date}</time><span>${u.text}</span></li>`)}</ul>
     </div>`,
 
@@ -257,14 +257,14 @@ const postRow = (ch, p) =>
     <a class="post" href="${esc(p.href || '#')}"${ext(p.href)}>
       <time>${p.date}</time>
       <div>${p.title ? `<h3>${p.title}</h3>` : ''}${p.text ? `<p>${p.text}</p>` : ''}</div>
-      <span class="go">▶</span>
+      ${p.href && p.href !== '#' ? '<span class="go">▶</span>' : '<span class="soon">Soon</span>'}
     </a>`;
 
 const postPage = (ch, p) => `
   <div class="page post-page">
     <button class="back-btn" type="button" data-goto="${ch.id}">◀ All posts</button>
     <p class="kicker">${p.date}</p>
-    <h2 class="title">${p.title || p.date}</h2>
+    <h1 class="title">${p.title || p.date}</h1>
     <div class="post-body">${list(p.body, (para) => `<p>${para}</p>`)}</div>
   </div>`;
 
@@ -306,7 +306,7 @@ export function renderGate(g) {
     html: `
     <div class="page gate">
       <p class="kicker">CH ${pad(g.num)} · ${esc(g.label.toUpperCase())}</p>
-      <h2 class="title">${g.title}</h2>
+      <h1 class="title">${g.title}</h1>
       <p class="sub">${g.subtitle}</p>
       <form class="gate-form" data-gate autocomplete="off">
         <p class="gate-q" id="gate-q">${g.question}</p>

@@ -16,7 +16,7 @@ export const channels = [
     kicker: 'NOW SHOWING',
     title: 'Hello World',
     intro: "Hi! I'm Tommy, a 4th-year Software Engineering student at Kennesaw State University (KSU), passionate about technology, software development, and artificial intelligence.",
-    facts: ['📍 United States', '🎓 Kennesaw State University', '💼 Open to internships'],
+    facts: ['United States', 'Kennesaw State University', 'Open to internships'],
     // The "Right now" box. Change these whenever things change, and update the date.
     now: {
       updated: 'December 2026',
@@ -78,10 +78,10 @@ export const channels = [
     title: 'Resume',
     subtitle: 'Experience, education and skills.',
     // Put your PDF next to index.html and set href to its file name, e.g. 'resume.pdf'.
-    download: { label: '⬇ Download PDF', href: '#' },
+    download: { label: 'Download PDF', href: '#' },
     // Add jobs like: { when: 'Summer 2026', role: 'Software Intern', org: 'Company', points: ['What you did.'] }
     experience: [],
-    experienceNote: 'Description: add jobs, internships or research here later.', // shown while experience is empty
+    experienceNote: "Nothing here yet. I'm looking for an internship.", // shown while experience is empty
     education: [
       { when: '2024 – 2027', role: 'Bachelor’s Degree in Software Engineering', org: 'Kennesaw State University', points: [] },
       { when: '2020 – 2024', role: 'High School Diploma', org: 'Paul Duke STEM High School', points: ['Honors Graduate', 'Academic Excellence Student title'] },
