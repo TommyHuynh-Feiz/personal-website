@@ -114,7 +114,8 @@ const privateView = (ch = privateRoom.channels[0]) =>
   unlocked ? { room: 'private', ch, num: ch.num } : { room: 'gate', next: ch };
 
 function viewFromHash() {
-  const [id, post] = decodeURIComponent(location.hash.slice(1)).split('/');
+  const [name, post] = decodeURIComponent(location.hash.slice(1)).split('/');
+  const id = name === 'contact' ? 'me' : name; // old links to #contact open About Me
   const pub = channels.find((c) => c.id === id);
   if (pub) return { room: 'public', ch: pub, num: pub.num, post: post && pub.posts ? post : undefined };
   const priv = privateRoom.channels.find((c) => c.id === id);

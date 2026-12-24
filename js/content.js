@@ -6,7 +6,7 @@ export const profile = {
   role: 'Software Engineering Student',
   brand: 'TOMMY', // printed on the TV frame like a brand logo
   // short intro in the side panel (PC only)
-  bio: "I'm Tommy, a software engineering student at KSU. This TV is my corner of the internet.",
+  bio: "I'm Tommy, a software engineering student. This is a website with the idea of a TV, take your time to explore around.",
 };
 
 // Channels in button order. `num` is the number you type on the keypad.
@@ -19,20 +19,13 @@ export const channels = [
     title: 'Hello World',
     intro: "Hi! I'm Tommy, a 4th-year Software Engineering student at Kennesaw State University (KSU), passionate about technology, software development, and artificial intelligence.",
     facts: ['United States', 'Kennesaw State University', 'Open to internships'],
-    // `when` and `text` for each step, oldest first. The text can have links.
-    timeline: [
-      { when: '2020 – 2024', text: '<b>High school</b> at Paul Duke STEM. Honors graduate.' },
-      { when: 'Fall 2022', text: '<a href="#blog/fall-2022">First CS class</a>: AP Computer Science Principles, in JavaScript. This is where it all started.' },
-      { when: '2024 – 2027', text: '<a href="#resume">Software Engineering</a> at Kennesaw State University, working toward my bachelor’s degree.' },
-      { when: 'Now', text: 'Looking for an internship. <a href="#contact">Say hi</a>.' },
-    ],
-    // The "Right now" box. Change these whenever things change, and update the date.
+    // The "Right now" box, also shown on About Me. Change these whenever things change, and update the date.
     now: {
       updated: 'December 2026',
       items: [
-        { label: 'JOB', text: 'Software Engineering student at KSU, looking for an internship' },
-        { label: 'PROJECT', text: 'This website: a retro TV you can flip through' },
-        { label: 'READING', text: 'Description' },
+        { label: 'CURRENT WORK', text: 'Software Engineering student at KSU, looking for an internship' },
+        { label: 'PROJECT', text: 'Personal TV website and personal library website' },
+        { label: 'READING', text: 'Nothing' },
       ],
     },
   },
@@ -100,10 +93,19 @@ export const channels = [
   },
   {
     num: 5,
-    id: 'contact',
-    label: 'Contact',
-    title: 'Contact',
-    subtitle: 'Say hi. I usually reply within a day.',
+    id: 'me',
+    label: 'About Me',
+    title: 'About Me',
+    subtitle: 'Who I am, how to reach me and what I use.',
+    intro: [
+      "Hi! I'm Tommy, a 4th-year Software Engineering student at Kennesaw State University (KSU), passionate about technology, software development, and artificial intelligence.",
+    ],
+    // A list with nothing in it shows "Coming soon".
+    tools: [
+      { label: 'Hardware', items: [] },
+      { label: 'Software', items: ['Git', 'GitHub', 'Claude'] },
+    ],
+    contactNote: 'Say hi. I usually reply within a day.',
     // `icon` picks the logo: email, linkedin, github, facebook or instagram
     links: [
       { label: 'EMAIL', icon: 'email', value: 'tommy.huynh2607@gmail.com', href: 'mailto:tommy.huynh2607@gmail.com' },
@@ -121,7 +123,7 @@ export const channels = [
     title: 'About This Site',
     subtitle: 'How and why this TV exists.',
     why: [
-      'I started this site in December 2026. I wanted one place that works as my resume and also as my own little playground on the internet, so I made it look like an old TV you can flip through.',
+      "I wanted to started my personal website since 2025, but I don't have any idea to create one until early December 2026. I wanted the website to have everything work related about me but also a own little playground on the internet. The idea behind a TV was from my favorite game Persona 4 Golden and the color theme set like Persona 5 Royal.",
     ],
     how: [
       'Every button is a channel. You can also type a channel number on your keyboard.',
@@ -138,12 +140,12 @@ export const channels = [
       'Fonts: VT323 and IBM Plex Mono, from Google Fonts',
       'Colors inspired by Persona 5 Royal',
       'Home page idea inspired by <a href="https://mistakemp4.neocities.org/" target="_blank" rel="noopener">mistakemp4</a>',
-      'Side panel and timeline layout inspired by <a href="https://www.taniarascia.com/" target="_blank" rel="noopener">Tania Rascia</a>',
+      'Side panel layout inspired by <a href="https://www.taniarascia.com/" target="_blank" rel="noopener">Tania Rascia</a>',
       'Album, game and movie pictures belong to their owners',
     ],
     // Newest first
     updates: [
-      { date: 'DEC 24, 2026', text: 'New layout: channel buttons on the side, and a timeline on Home.' },
+      { date: 'DEC 24, 2026', text: 'New layout: channel buttons on the side, and an About Me channel.' },
       { date: 'DEC 20, 2026', text: 'New song, Midnight Signal: acid jazz in the spirit of Persona 5. Pixel cat and dog moved in.' },
       { date: 'DEC 20, 2026', text: 'New dashboard Home and this About Site channel.' },
       { date: 'DEC 20, 2026', text: 'Went live at tommyhuynhnet.com.' },

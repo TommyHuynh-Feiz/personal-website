@@ -85,7 +85,7 @@ const player = (cls) => `
     </div>
   </div>`;
 
-// a row with a label, dotted leader and value (Contact links, the About channel guide)
+// a row with a label, dotted leader and value (About Me links, the About channel guide)
 const guideRow = (tag, attrs, label, value, icon = '') => `
   <${tag} class="guide-row" ${attrs}>
     ${icon}<span class="g-label">${label}</span><span class="g-dots"></span><span class="g-value">${value}</span>
@@ -93,11 +93,22 @@ const guideRow = (tag, attrs, label, value, icon = '') => `
 
 /* ================= Home ================= */
 
+// the RIGHT NOW list, on Home and About Me
+const nowList = (now) => `
+    <dl class="now">${list(now.items, (n) => `<div><dt>${n.label}</dt><dd>${n.text}</dd></div>`)}</dl>
+    <p class="box-foot">Last updated ${now.updated}</p>`;
+
 const nowBox = (now) => `
   <section class="box">
     <h2 class="box-h">RIGHT NOW</h2>
-    <dl class="now">${list(now.items, (n) => `<div><dt>${n.label}</dt><dd>${n.text}</dd></div>`)}</dl>
-    <p class="box-foot">Last updated ${now.updated}</p>
+    ${nowList(now)}
+  </section>`;
+
+const musicBox = () => `
+  <section class="box">
+    <h2 class="box-h">NOW PLAYING</h2>
+    ${player('player mini')}
+    <p class="box-foot">Music starts off. Press ▶ or the ♪ button to turn it on.</p>
   </section>`;
 
 // a section title with a small button next to it
@@ -126,13 +137,8 @@ const pages = {
         <button class="btn" type="button" data-goto="resume">▶ Watch my resume</button>
         <button class="btn ghost" type="button" data-goto="projects">See projects</button>
       </div>
-      <div class="intro">
-        <section>
-          <h2 class="intro-h">A brief timeline</h2>
-          <ol class="timeline">${list(ch.timeline, (t) => `<li><time>${t.when}</time><p>${t.text}</p></li>`)}</ol>
-        </section>
-        ${ch.now ? nowBox(ch.now) : ''}
-      </div>
+      ${musicBox()}
+      ${ch.now ? nowBox(ch.now) : ''}
       <section class="sec">
         ${secHead('Latest', 'blog', 'All posts')}
         <div class="posts">${list(blog.posts.slice(0, 4), (p) => postRow(blog, p))}</div>
@@ -142,11 +148,6 @@ const pages = {
         ${secHead('Projects', 'projects', 'All projects')}
         <div class="grid">${list(projects, projectCard)}</div>
       </section>` : ''}
-      <section class="sec">
-        ${secHead('Now playing')}
-        ${player('player mini')}
-        <p class="box-foot">Music starts off. Press ▶ or the ♪ button to turn it on.</p>
-      </section>
       <p class="tip">Tip: type a channel number on your keyboard to tune in</p>
     </div>`;
   },
@@ -172,7 +173,7 @@ const pages = {
       ${head(ch)}
       <div class="actions">
         ${downloadButton(ch.download)}
-        <button class="btn ghost" type="button" data-goto="contact">Contact me</button>
+        <button class="btn ghost" type="button" data-goto="me">Contact me</button>
       </div>
       <h2 class="section-h">EXPERIENCE</h2>
       ${ch.experience?.length ? list(ch.experience, job) : `<p class="note">${ch.experienceNote || ''}</p>`}
@@ -183,9 +184,13 @@ const pages = {
       ${ch.languages?.length ? `<h2 class="section-h">LANGUAGES</h2>${chips(ch.languages)}` : ''}
     </div>`,
 
-  contact: (ch) => `
-    <div class="page">
+  me: (ch) => `
+    <div class="page me">
       ${head(ch)}
+      <h2 class="section-h">INTRODUCTION</h2>
+      ${list(ch.intro, (t) => `<p class="lead">${t}</p>`)}
+      <h2 class="section-h">CONTACT</h2>
+      <p class="note">${ch.contactNote}</p>
       <div class="guide">${list(ch.links, (l) =>
         guideRow(
           'a',
@@ -195,6 +200,10 @@ const pages = {
           LOGO[l.icon] ? `<span class="g-icon g-${l.icon}">${LOGO[l.icon]}</span>` : ''
         )
       )}</div>
+      <h2 class="section-h">WHAT I'M DOING NOW</h2>
+      ${nowList(channel('home').now)}
+      <h2 class="section-h">TOOLS</h2>
+      ${list(ch.tools, (t) => `<h3 class="tool-h">${t.label}</h3>${t.items.length ? chips(t.items) : '<p class="note">Coming soon</p>'}`)}
     </div>`,
 
   about: (ch) => `
@@ -296,7 +305,7 @@ export function renderChannel(ch, num, postId) {
 
 /** Small contact icons for the side panel. */
 export const renderSocials = () =>
-  list(channel('contact').links, (l) => `<a href="${esc(l.href)}"${ext(l.href)} aria-label="${esc(l.label)}" title="${esc(l.value)}">${LOGO[l.icon] || ''}</a>`);
+  list(channel('me').links, (l) => `<a href="${esc(l.href)}"${ext(l.href)} aria-label="${esc(l.label)}" title="${esc(l.value)}">${LOGO[l.icon] || ''}</a>`);
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
