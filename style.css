@@ -1,7 +1,7 @@
 /* =====================================================================
    Tommy's TV
 
-   1.  Colors and fonts
+   1.  Colors and fonts (dark mode and light mode)
    2.  TV frame and screen
    3.  Screen overlays and power on/off
    4.  Control panel (buttons under the screen)
@@ -20,34 +20,100 @@
    17. Reduced motion
    ===================================================================== */
 
-/* ================= 1. Colors and fonts ================= */
+/* ================= 1. Colors and fonts (dark mode and light mode) ================= */
 
 :root {
-  --red: #e5191c;
-  --red-hot: #ff3b3b;
+  /* the same in both modes */
   --black: #0b0b0b;
-  --ink: #141414;
   --white: #f6f4f0;
-  --dim: #bdb8b2;
   --yellow: #ffd400;
-  --line: rgba(246, 244, 240, 0.18);
   --body: "IBM Plex Sans", system-ui, "Segoe UI", Roboto, sans-serif;
   --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif; /* titles, labels and numbers */
+
+  /* dark mode (the default) */
+  --red: #e5191c;
+  --red-hot: #ff3b3b;
+  --paper: var(--black);              /* the screen's background */
+  --card: #141414;                    /* boxes and cards */
+  --text: var(--white);
+  --dim: #bdb8b2;                     /* quieter text */
+  --accent: var(--yellow);            /* dates, labels and links */
+  --accent-2: var(--red-hot);
+  --chip: var(--white);               /* tags and pale buttons */
+  --chip-text: var(--black);
+  --line: rgba(246, 244, 240, 0.18);
+  --dots: rgba(246, 244, 240, 0.35);
+  --edge: rgba(246, 244, 240, 0.85);  /* borders of boxes and cards */
+  --drop: rgba(0, 0, 0, 0.6);         /* their hard shadow */
+  --focus: var(--yellow);
+  /* the TV itself */
+  --room: radial-gradient(ellipse at 50% 40%, #1f0a0b 0%, #070707 75%);
+  --frame: linear-gradient(180deg, #282828 0%, #171717 45%, #0d0d0d 100%);
+  --frame-shine: rgba(255, 255, 255, 0.1);
+  --frame-shade: rgba(0, 0, 0, 0.5);
+  --key: linear-gradient(180deg, #2b2b2b, #161616);
+  --knob: radial-gradient(circle at 38% 32%, #3a3a3a, #121212 70%);
+  --key-text: #e8e4de;
+  --key-dim: #8f8a85;
+  --key-hover: #fff;
+  --key-edge: #040404;
+  --key-drop: rgba(0, 0, 0, 0.5);
 }
+
+/* light mode: a cream TV with a paper-white screen */
+:root[data-theme="light"] {
+  --red: #d0141a;
+  --red-hot: #e5191c;
+  --paper: #f6f2ea;
+  --card: #fffdf8;
+  --text: #171313;
+  --dim: #5a534c;
+  --accent: #b30e14;
+  --accent-2: #b30e14;
+  --chip: #171313;
+  --chip-text: #fff;
+  --line: rgba(23, 19, 19, 0.2);
+  --dots: rgba(23, 19, 19, 0.4);
+  --edge: #171313;
+  --drop: rgba(23, 19, 19, 0.2);
+  --focus: #171313;
+  --room: radial-gradient(ellipse at 50% 40%, #fffaf2 0%, #cfc6b8 90%);
+  --frame: linear-gradient(180deg, #f7f2ea 0%, #e9e2d6 45%, #d9d0c2 100%);
+  --frame-shine: #fff;
+  --frame-shade: rgba(80, 60, 40, 0.3);
+  --key: linear-gradient(180deg, #fffdf9, #e6dfd3);
+  --knob: radial-gradient(circle at 38% 32%, #fff, #d8cfc1 75%);
+  --key-text: #1d1918;
+  --key-dim: #655d54;
+  --key-hover: var(--red);
+  --key-edge: #a2988a;
+  --key-drop: rgba(80, 60, 40, 0.35);
+}
+/* the glass is clearer, so the white screen doesn't look dirty */
+:root[data-theme="light"] .glass {
+  background:
+    radial-gradient(ellipse 75% 70% at 50% 50%, transparent 62%, rgba(60, 40, 20, 0.14) 100%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 22%, transparent 40%);
+  box-shadow: inset 0 0 40px rgba(60, 40, 20, 0.16), inset 0 0 6px rgba(0, 0, 0, 0.5);
+}
+:root[data-theme="light"] .tv { box-shadow: 0 30px 80px rgba(80, 60, 40, 0.4), inset 0 1px 0 var(--frame-shine), inset 0 -3px 0 var(--frame-shade); }
+:root[data-theme="light"] .brand-name { text-shadow: 0 1px 0 #fff; }
+:root[data-theme="light"] .g-github { color: #fff; background: #181717; }
+:root[data-theme="light"] .screen.vhs :is(.sub, .lead) { color: var(--text); text-shadow: 0 0 6px var(--paper); }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; }
 body {
   font-family: var(--body);
-  color: var(--white);
-  background: radial-gradient(ellipse at 50% 40%, #1f0a0b 0%, #070707 75%);
+  color: var(--text);
+  background: var(--room);
   -webkit-font-smoothing: antialiased;
 }
 button { font: inherit; color: inherit; }
 ::selection { background: var(--red); color: #fff; }
 
-/* keyboard focus: a yellow ring on everything */
-:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+/* keyboard focus: a bright ring on everything */
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
 /* ================= 2. TV frame and screen ================= */
 
@@ -58,11 +124,11 @@ button { font: inherit; color: inherit; }
   flex-direction: column;
   padding: 12px 12px 0;
   border-radius: 26px;
-  background: linear-gradient(180deg, #282828 0%, #171717 45%, #0d0d0d 100%);
+  background: var(--frame);
   box-shadow:
     0 30px 80px rgba(0, 0, 0, 0.75),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    inset 0 -3px 0 rgba(0, 0, 0, 0.5);
+    inset 0 1px 0 var(--frame-shine),
+    inset 0 -3px 0 var(--frame-shade);
 }
 .screen-rim {
   flex: 1;
@@ -88,15 +154,15 @@ button { font: inherit; color: inherit; }
   isolation: isolate;
 }
 
-/* black picture with slanted red stripes in the top-left and bottom-right corners */
+/* the picture, with slanted red stripes in the top-left and bottom-right corners */
 .picture {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     112deg,
-    var(--red) 0 4.5%, var(--black) 4.5% 5.6%, var(--red) 5.6% 7.2%,
-    var(--black) 7.2% 92.8%,
-    var(--red) 92.8% 94.4%, var(--black) 94.4% 95.5%, var(--red) 95.5%
+    var(--red) 0 4.5%, var(--paper) 4.5% 5.6%, var(--red) 5.6% 7.2%,
+    var(--paper) 7.2% 92.8%,
+    var(--red) 92.8% 94.4%, var(--paper) 94.4% 95.5%, var(--red) 95.5%
   );
 }
 /* comic-style dots on the red corners */
@@ -159,10 +225,10 @@ button { font: inherit; color: inherit; }
 .osd-ch {
   padding: 2px 16px 0;
   font-size: clamp(36px, 5vw, 60px);
-  color: var(--black);
-  background: var(--white);
+  color: var(--chip-text);
+  background: var(--chip);
   transform: skewX(-10deg);
-  box-shadow: 5px 5px 0 var(--black);
+  box-shadow: 5px 5px 0 var(--paper);
 }
 .osd-name {
   padding: 2px 12px 0;
@@ -241,7 +307,7 @@ button { font: inherit; color: inherit; }
   font-family: var(--display);
   font-size: 24px;
   letter-spacing: 0.2em;
-  color: #f0ece6;
+  color: var(--text);
   text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.7);
   white-space: nowrap;
   overflow: hidden;
@@ -259,20 +325,20 @@ button { font: inherit; color: inherit; }
   gap: 8px;
   padding: 10px 14px 9px;
   border-radius: 6px;
-  background: linear-gradient(180deg, #2b2b2b, #161616);
-  color: #e8e4de;
+  background: var(--key);
+  color: var(--key-text);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   white-space: nowrap;
-  box-shadow: 0 3px 0 #040404, 0 5px 10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  box-shadow: 0 3px 0 var(--key-edge), 0 5px 10px var(--key-drop), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   transition: transform 0.08s, box-shadow 0.08s, color 0.2s, background 0.2s;
   /* the buttons slide in when the set changes (public / private) */
   animation: btn-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   animation-delay: calc(var(--i, 0) * 50ms);
 }
-.ch-btn .num { font-family: var(--display); font-size: 17px; font-weight: 400; letter-spacing: 0.05em; color: #8f8a85; }
+.ch-btn .num { font-family: var(--display); font-size: 17px; font-weight: 400; letter-spacing: 0.05em; color: var(--key-dim); }
 .ch-btn .led {
   flex: none;
   width: 6px;
@@ -282,10 +348,10 @@ button { font: inherit; color: inherit; }
   box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.6);
   transition: background 0.2s, box-shadow 0.2s;
 }
-.ch-btn:hover { color: #fff; }
+.ch-btn:hover { color: var(--key-hover); }
 .ch-btn:active, .ch-btn.pressed {
   transform: translateY(3px);
-  box-shadow: 0 0 0 #040404, 0 1px 3px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 0 var(--key-edge), 0 1px 3px var(--key-drop), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 .tv.powered .ch-btn[aria-current="page"] { background: linear-gradient(180deg, #f0262a, #b30e12); color: #fff; }
 .tv.powered .ch-btn[aria-current="page"] .num { color: #ffd6d6; }
@@ -307,15 +373,15 @@ button { font: inherit; color: inherit; }
   cursor: pointer;
   display: grid;
   place-items: center;
-  color: #8f8a85;
-  background: radial-gradient(circle at 38% 32%, #3a3a3a, #121212 70%);
-  box-shadow: 0 3px 0 #040404, 0 5px 10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: var(--key-dim);
+  background: var(--knob);
+  box-shadow: 0 3px 0 var(--key-edge), 0 5px 10px var(--key-drop), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   transition: transform 0.08s, box-shadow 0.08s, color 0.2s;
 }
 .music-btn svg { width: 16px; height: 16px; }
-.music-btn:hover { color: #fff; }
-.music-btn:active { transform: translateY(3px); box-shadow: 0 0 0 #040404, inset 0 1px 0 rgba(255, 255, 255, 0.08); }
-.music-btn.playing { color: var(--yellow); }
+.music-btn:hover { color: var(--key-hover); }
+.music-btn:active { transform: translateY(3px); box-shadow: 0 0 0 var(--key-edge), inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+.music-btn.playing { color: var(--accent); }
 .music-btn.playing svg { animation: bob 1.2s ease-in-out infinite; }
 /* a slash across the note while music is off */
 .music-btn.muted::after {
@@ -364,14 +430,14 @@ button { font: inherit; color: inherit; }
   cursor: pointer;
   display: grid;
   place-items: center;
-  color: #d8d3cc;
-  background: radial-gradient(circle at 38% 32%, #3d3d3d, #121212 70%);
-  box-shadow: 0 3px 0 #040404, 0 5px 10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: var(--key-text);
+  background: var(--knob);
+  box-shadow: 0 3px 0 var(--key-edge), 0 5px 10px var(--key-drop), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   transition: transform 0.08s, box-shadow 0.08s, color 0.2s;
 }
 .power svg { width: 18px; height: 18px; }
 .power:hover { color: var(--red-hot); }
-.power:active { transform: translateY(3px); box-shadow: 0 0 0 #040404, inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+.power:active { transform: translateY(3px); box-shadow: 0 0 0 var(--key-edge), inset 0 1px 0 rgba(255, 255, 255, 0.08); }
 
 /* number keypad (opens from the channel display) */
 .keypad {
@@ -384,7 +450,7 @@ button { font: inherit; color: inherit; }
   gap: 8px;
   padding: 14px;
   border-radius: 16px;
-  background: linear-gradient(180deg, #232323, #111);
+  background: var(--frame);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   transform-origin: bottom right;
   animation: pop 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.3);
@@ -396,7 +462,7 @@ button { font: inherit; color: inherit; }
   font-family: var(--display);
   font-size: 17px;
   letter-spacing: 0.22em;
-  color: var(--red-hot);
+  color: var(--accent-2);
 }
 .key {
   height: 42px;
@@ -405,12 +471,12 @@ button { font: inherit; color: inherit; }
   cursor: pointer;
   font-family: var(--display);
   font-size: 26px;
-  color: #ece8e2;
-  background: linear-gradient(180deg, #2f2f2f, #1a1a1a);
-  box-shadow: 0 3px 0 #040404, inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  color: var(--key-text);
+  background: var(--key);
+  box-shadow: 0 3px 0 var(--key-edge), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   transition: transform 0.08s, box-shadow 0.08s;
 }
-.key:active { transform: translateY(3px); box-shadow: 0 0 0 #040404, inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+.key:active { transform: translateY(3px); box-shadow: 0 0 0 var(--key-edge), inset 0 1px 0 rgba(255, 255, 255, 0.06); }
 .key.small { font-size: 17px; letter-spacing: 0.1em; }
 .key.ok { color: #fff; background: linear-gradient(180deg, #f0262a, #b30e12); }
 @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(0.94); } }
@@ -444,25 +510,26 @@ button { font: inherit; color: inherit; }
 @keyframes wag-a { 0% { opacity: 1; } 50% { opacity: 0; } }
 @keyframes wag-b { 0% { opacity: 0; } 50% { opacity: 1; } }
 
-/* on click: a little hop and a speech bubble */
+/* on click: a little hop, a speech bubble, and dark or light mode (see theme.js) */
 .pet-say {
   position: absolute;
   bottom: 100%;
-  left: 50%;
   padding: 2px 8px 0;
   font-family: var(--display);
   font-size: 18px;
   line-height: 1.1;
   white-space: nowrap;
-  color: var(--black);
-  background: var(--white);
+  color: var(--chip-text);
+  background: var(--chip);
   box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5);
   opacity: 0;
-  translate: -50% 4px;
+  translate: 0 4px;
   pointer-events: none;
   transition: opacity 0.15s, translate 0.15s;
 }
-.pet.talk .pet-say { opacity: 1; translate: -50% -6px; }
+.pet.cat .pet-say { left: 0; }
+.pet.dog .pet-say { right: 0; }
+.pet.talk .pet-say { opacity: 1; translate: 0 -6px; }
 .pet.talk svg { animation: pet-hop 0.32s steps(2); }
 @keyframes pet-hop { 50% { translate: 0 -5px; } }
 
@@ -495,7 +562,7 @@ button { font: inherit; color: inherit; }
   font-weight: 400;
   font-size: clamp(52px, 8vw, 96px);
   line-height: 0.9;
-  color: var(--white);
+  color: var(--text);
   text-shadow: 4px 4px 0 var(--red);
 }
 .title.big { font-size: clamp(64px, 12vw, 150px); text-shadow: 6px 6px 0 var(--red); }
@@ -537,8 +604,8 @@ button { font: inherit; color: inherit; }
   transition: transform 0.15s, background 0.15s, color 0.15s;
 }
 .btn:hover { transform: translateY(-2px); background: var(--yellow); color: var(--black); }
-.btn.ghost { color: var(--black); background: var(--white); }
-.btn.ghost:hover { background: var(--yellow); }
+.btn.ghost { color: var(--chip-text); background: var(--chip); }
+.btn.ghost:hover { color: var(--black); background: var(--yellow); }
 .btn:active { transform: translateY(1px); }
 /* slanted buttons cut off an outside ring, so theirs is drawn inside */
 .btn:focus-visible, .back-btn:focus-visible, .np-btn:focus-visible {
@@ -554,13 +621,13 @@ button { font: inherit; color: inherit; }
   padding: 6px 12px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--black);
-  background: var(--white);
+  color: var(--chip-text);
+  background: var(--chip);
   transform: rotate(-1.2deg);
 }
 .facts li:nth-child(even) { transform: rotate(1.2deg); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.chip { padding: 6px 12px; font-size: 13px; font-weight: 600; color: var(--black); background: var(--white); }
+.chip { padding: 6px 12px; font-size: 13px; font-weight: 600; color: var(--chip-text); background: var(--chip); }
 
 /* ================= 7. Home ================= */
 
@@ -579,7 +646,7 @@ button { font: inherit; color: inherit; }
   padding: 8px 14px;
   border: 2px solid var(--line);
   cursor: pointer;
-  background: var(--ink);
+  background: var(--card);
   font-size: 13px;
   font-weight: 600;
   transition: background 0.15s, color 0.15s;
@@ -595,9 +662,9 @@ button { font: inherit; color: inherit; }
 .box {
   position: relative;
   padding: 30px 20px 18px;
-  border: 2px solid rgba(246, 244, 240, 0.85);
-  background: var(--ink);
-  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.6);
+  border: 2px solid var(--edge);
+  background: var(--card);
+  box-shadow: 6px 6px 0 var(--drop);
 }
 .box-h {
   position: absolute;
@@ -618,7 +685,7 @@ button { font: inherit; color: inherit; }
 /* RIGHT NOW */
 .now { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; margin: 0; }
 .now div { display: grid; align-content: start; gap: 4px; padding: 9px 0; }
-.now dt { font-family: var(--display); font-size: 22px; line-height: 1.1; color: var(--yellow); }
+.now dt { font-family: var(--display); font-size: 22px; line-height: 1.1; color: var(--accent); }
 .now dd { margin: 0; font-size: 14px; line-height: 1.55; }
 
 /* NOW PLAYING: the player without its own frame */
@@ -634,24 +701,22 @@ button { font: inherit; color: inherit; }
 .card {
   display: block;
   padding: 20px;
-  border: 2px solid rgba(246, 244, 240, 0.85);
-  background: var(--ink);
+  border: 2px solid var(--edge);
+  background: var(--card);
   color: inherit;
   text-decoration: none;
-  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.6);
+  box-shadow: 6px 6px 0 var(--drop);
   transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
 }
-.card:hover { background: var(--red); transform: translate(-2px, -3px) rotate(-0.6deg); box-shadow: 8px 8px 0 var(--black); }
-.card :is(h2, h3) { margin: 0 0 8px; font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1; color: var(--white); }
+/* a hovered row or card turns red in both modes, so its text turns white and yellow */
+:is(.card:not(.full), .post, .guide-row):hover { --text: #fff; --dim: #fff; --accent: var(--yellow); color: #fff; }
+.card:not(.full):hover { background: var(--red); transform: translate(-2px, -3px) rotate(-0.6deg); box-shadow: 8px 8px 0 var(--black); }
+.card :is(h2, h3) { margin: 0 0 8px; font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1; color: var(--text); }
 .card p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--dim); transition: color 0.2s; }
-.card:hover p { color: #fff; }
-.card .status { margin: -2px 0 8px; font-size: 13px; font-weight: 600; color: var(--yellow); }
-.card:hover .status { color: var(--yellow); }
+.card .status { margin: -2px 0 8px; font-size: 13px; font-weight: 600; color: var(--accent); }
 
 /* the full card on the Projects channel: points and links, no hover jump */
 .card.full { display: flex; flex-direction: column; }
-.card.full:hover { background: var(--ink); transform: none; box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.6); }
-.card.full:hover p:not(.status) { color: var(--dim); }
 .card.full .points { margin: 14px 0 4px; font-size: 14px; }
 .card.full .tags { margin-top: auto; padding-top: 14px; }
 .card-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
@@ -670,7 +735,7 @@ button { font: inherit; color: inherit; }
 /* ================= 9. Blog ================= */
 
 /* list of semesters */
-.posts { margin-top: 30px; border-top: 2px solid var(--white); }
+.posts { margin-top: 30px; border-top: 2px solid var(--text); }
 .post {
   display: grid;
   grid-template-columns: 150px 1fr auto;
@@ -683,11 +748,10 @@ button { font: inherit; color: inherit; }
   transition: background 0.2s, padding 0.2s;
 }
 .post:hover { padding-left: 14px; background: var(--red); }
-.post time { font-family: var(--display); font-size: 22px; letter-spacing: 0.08em; color: var(--yellow); }
+.post time { font-family: var(--display); font-size: 22px; letter-spacing: 0.08em; color: var(--accent); }
 .post :is(h2, h3) { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
 .post p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--dim); transition: color 0.2s; }
-.post:hover p { color: #fff; }
-.post .go { font-family: var(--display); font-size: 22px; color: var(--white); }
+.post .go { font-family: var(--display); font-size: 22px; color: var(--text); }
 .post:hover .go { color: var(--yellow); }
 
 /* one post on its own page */
@@ -701,15 +765,15 @@ button { font: inherit; color: inherit; }
   font: 600 12px var(--body);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--black);
-  background: var(--white);
+  color: var(--chip-text);
+  background: var(--chip);
   clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
   transition: background 0.15s;
 }
-.back-btn:hover { background: var(--yellow); }
+.back-btn:hover { color: var(--black); background: var(--yellow); }
 .post-body { max-width: 680px; margin-top: 28px; font-size: clamp(15px, 1.5vw, 17px); line-height: 1.85; }
 .post-body p { margin: 0 0 1.2em; }
-.post-body strong { color: var(--yellow); }
+.post-body strong { color: var(--accent); }
 /* big red first letter */
 .post-body p:first-child::first-letter {
   float: left;
@@ -723,9 +787,9 @@ button { font: inherit; color: inherit; }
 /* ================= 10. Resume ================= */
 
 .job { display: grid; grid-template-columns: 160px 1fr; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
-.job .when { padding-top: 3px; font-size: 13px; color: var(--yellow); }
+.job .when { padding-top: 3px; font-size: 13px; color: var(--accent); }
 .job h3 { margin: 0; font-size: 17px; font-weight: 600; }
-.job .org { margin-top: 2px; font-size: 14px; color: var(--red-hot); }
+.job .org { margin-top: 2px; font-size: 14px; color: var(--accent-2); }
 .job ul { margin: 10px 0 0; padding-left: 18px; font-size: 14.5px; line-height: 1.65; }
 .job li::marker { color: var(--red-hot); }
 .note { margin: 0; padding: 18px 0; border-top: 1px solid var(--line); font-size: 14.5px; font-style: italic; color: var(--dim); }
@@ -733,7 +797,7 @@ button { font: inherit; color: inherit; }
 /* ================= 11. Contact and About Site ================= */
 
 /* rows with a label, a dotted line and a value */
-.guide { margin-top: 34px; border-top: 2px solid var(--white); }
+.guide { margin-top: 34px; border-top: 2px solid var(--text); }
 .guide-row {
   display: flex;
   align-items: center;
@@ -745,8 +809,8 @@ button { font: inherit; color: inherit; }
   transition: background 0.2s, padding 0.2s;
 }
 .guide-row:hover { padding-left: 14px; background: var(--red); }
-.g-label { font-family: var(--display); font-size: 26px; letter-spacing: 0.14em; color: var(--yellow); }
-.g-dots { flex: 1; min-width: 20px; border-bottom: 2px dotted rgba(246, 244, 240, 0.35); transform: translateY(5px); }
+.g-label { font-family: var(--display); font-size: 26px; letter-spacing: 0.14em; color: var(--accent); }
+.g-dots { flex: 1; min-width: 20px; border-bottom: 2px dotted var(--dots); transform: translateY(5px); }
 .g-value { font-size: clamp(14px, 1.6vw, 18px); overflow-wrap: anywhere; }
 
 /* platform logos on the Contact page */
@@ -775,13 +839,13 @@ button { font: inherit; color: inherit; }
 .specs div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 2px 16px; padding: 11px 4px; border-bottom: 1px solid var(--line); }
 .specs dt { font-size: 14px; line-height: 1.6; color: var(--dim); }
 .specs dd { margin: 0; font-size: 15px; line-height: 1.6; }
-.tool-h { margin: 28px 0 10px; font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1; color: var(--yellow); }
+.tool-h { margin: 28px 0 10px; font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1; color: var(--accent); }
 .about .guide-row { width: 100%; border-width: 0 0 1px; text-align: left; cursor: pointer; font: inherit; background: none; }
 .about .guide-row:hover { background: var(--red); }
-.about .lead a { color: var(--yellow); }
+.about .lead a { color: var(--accent); }
 .points { margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.8; }
 .points li::marker { color: var(--red); }
-.points a { color: var(--yellow); }
+.points a { color: var(--accent); }
 .log { list-style: none; margin: 0; padding: 0; }
 .log li {
   display: grid;
@@ -791,7 +855,7 @@ button { font: inherit; color: inherit; }
   border-bottom: 1px solid var(--line);
   font-size: 14px;
 }
-.log time { font-family: var(--display); font-size: 20px; line-height: 1.1; color: var(--yellow); }
+.log time { font-family: var(--display); font-size: 20px; line-height: 1.1; color: var(--accent); }
 
 /* ================= 12. Music player ================= */
 
@@ -802,8 +866,8 @@ button { font: inherit; color: inherit; }
   max-width: 580px;
   margin-top: 30px;
   padding: 20px;
-  border: 2px solid rgba(246, 244, 240, 0.85);
-  background: rgba(11, 11, 11, 0.9);
+  border: 2px solid var(--edge);
+  background: var(--card);
   box-shadow: 8px 8px 0 var(--red);
 }
 
@@ -830,7 +894,7 @@ button { font: inherit; color: inherit; }
 
 /* song name, progress bar and buttons */
 .player-info { flex: 1; min-width: 0; }
-.np-label { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; color: var(--yellow); }
+.np-label { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; color: var(--accent); }
 .np-title {
   margin: 4px 0 0;
   font-family: var(--display);
@@ -841,7 +905,7 @@ button { font: inherit; color: inherit; }
   text-overflow: ellipsis;
 }
 .np-artist { margin: 2px 0 0; font-size: 13px; color: var(--dim); }
-.np-bar { height: 6px; margin-top: 14px; overflow: hidden; background: rgba(246, 244, 240, 0.18); }
+.np-bar { height: 6px; margin-top: 14px; overflow: hidden; background: var(--line); }
 .np-bar span { display: block; width: 0; height: 100%; background: linear-gradient(90deg, var(--red), var(--yellow)); }
 .np-time { display: flex; justify-content: space-between; margin-top: 6px; font-family: var(--display); font-size: 17px; color: var(--dim); }
 .np-controls { display: flex; gap: 10px; margin-top: 10px; }
@@ -852,13 +916,13 @@ button { font: inherit; color: inherit; }
   height: 36px;
   border: 0;
   cursor: pointer;
-  color: var(--black);
-  background: var(--white);
+  color: var(--chip-text);
+  background: var(--chip);
   clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
   transition: background 0.15s, color 0.15s;
 }
 .np-btn svg { width: 16px; height: 16px; }
-.np-btn:hover { background: var(--yellow); }
+.np-btn:hover { color: var(--black); background: var(--yellow); }
 .np-play { width: 58px; color: #fff; background: var(--red); }
 .np-play:hover { color: var(--black); }
 .player.playing .i-play, .player:not(.playing) .i-pause { display: none; }
@@ -896,10 +960,10 @@ button { font: inherit; color: inherit; }
 .nosig-box p { margin: 4px 0 18px; font-size: 18px; letter-spacing: 0.08em; color: #bbb; }
 
 /* Signal Chase (hidden channel 88) */
-.game { position: relative; max-width: 640px; margin-top: 28px; border: 2px solid rgba(246, 244, 240, 0.85); box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.6); }
+.game { position: relative; max-width: 640px; margin-top: 28px; border: 2px solid var(--edge); box-shadow: 6px 6px 0 var(--drop); }
 .game-screen { display: block; width: 100%; aspect-ratio: 3 / 2; background: #0c0d16; image-rendering: pixelated; touch-action: none; }
-.game-hud { position: absolute; top: 8px; left: 14px; margin: 0; font-family: var(--display); font-size: clamp(16px, 2.4vw, 22px); letter-spacing: 0.06em; white-space: pre; pointer-events: none; }
-.game-cover { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 16px; text-align: center; background: rgba(8, 8, 14, 0.72); }
+.game-hud { position: absolute; top: 8px; left: 14px; margin: 0; font-family: var(--display); font-size: clamp(16px, 2.4vw, 22px); letter-spacing: 0.06em; white-space: pre; color: var(--white); pointer-events: none; }
+.game-cover { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 16px; text-align: center; color: var(--white); background: rgba(8, 8, 14, 0.72); }
 .game-cover[hidden] { display: none; }
 .game-msg { margin: 0; font-family: var(--display); font-size: clamp(24px, 4vw, 36px); line-height: 1.15; white-space: pre-line; }
 .game + .points { margin-top: 24px; }
@@ -911,9 +975,9 @@ button { font: inherit; color: inherit; }
 .tv.private .picture {
   background: linear-gradient(
     112deg,
-    var(--yellow) 0 4.5%, var(--black) 4.5% 5.6%, var(--yellow) 5.6% 7.2%,
-    var(--black) 7.2% 92.8%,
-    var(--yellow) 92.8% 94.4%, var(--black) 94.4% 95.5%, var(--yellow) 95.5%
+    var(--yellow) 0 4.5%, var(--paper) 4.5% 5.6%, var(--yellow) 5.6% 7.2%,
+    var(--paper) 7.2% 92.8%,
+    var(--yellow) 92.8% 94.4%, var(--paper) 94.4% 95.5%, var(--yellow) 95.5%
   );
 }
 .tv.powered.private .ch-btn[aria-current="page"] { background: linear-gradient(180deg, #ffe14d, #e0b800); color: var(--black); }
@@ -932,7 +996,7 @@ button { font: inherit; color: inherit; }
   position: relative;
   aspect-ratio: var(--ratio, 1);
   overflow: hidden;
-  border-bottom: 2px solid rgba(246, 244, 240, 0.85);
+  border-bottom: 2px solid var(--edge);
   background: radial-gradient(rgba(0, 0, 0, 0.28) 1.4px, transparent 1.7px) 0 0 / 9px 9px, var(--red);
 }
 .media-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -963,7 +1027,7 @@ button { font: inherit; color: inherit; }
   border-top: 1px solid var(--line);
   font-size: 14px;
 }
-.songs li::before { content: counter(song, decimal-leading-zero); font-family: var(--display); font-size: 20px; color: var(--yellow); }
+.songs li::before { content: counter(song, decimal-leading-zero); font-family: var(--display); font-size: 20px; color: var(--accent); }
 
 /* Games: hours played */
 .level {
@@ -981,12 +1045,11 @@ button { font: inherit; color: inherit; }
 
 /* Food and Movies: stars out of 10 */
 .year { font-size: 22px; color: var(--dim); transition: color 0.2s; }
-.card:hover .year { color: #fff; }
 .rating { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 8px; }
-.stars { font-size: 15px; letter-spacing: 1px; color: var(--yellow); }
-.stars .off { color: rgba(246, 244, 240, 0.22); }
+.stars { font-size: 15px; letter-spacing: 1px; color: var(--accent); }
+.stars .off { color: var(--line); }
 .card:hover .stars .off { color: rgba(0, 0, 0, 0.3); }
-.score { font-family: var(--display); font-size: 24px; line-height: 1; color: var(--white); }
+.score { font-family: var(--display); font-size: 24px; line-height: 1; color: var(--text); }
 
 /* ================= 15. CH 67 question page (the scary one) ================= */
 
@@ -995,6 +1058,9 @@ button { font: inherit; color: inherit; }
   --red: #a8000f;
   --red-hot: #ff2a1a;
   --yellow: #ff6a1f;
+  --accent: var(--yellow);
+  --accent-2: var(--red-hot);
+  --focus: var(--yellow);
 }
 .tv.dark .picture {
   background:
@@ -1109,7 +1175,7 @@ button { font: inherit; color: inherit; }
   font-family: var(--display);
   font-size: clamp(28px, 3.4vw, 42px);
   line-height: 1;
-  color: var(--white);
+  color: var(--text);
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
 }
 .gate-note { margin: -4px 0 16px; font-size: 14px; color: #f2d4d4; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
@@ -1135,7 +1201,7 @@ button { font: inherit; color: inherit; }
 @keyframes shake { 20%, 60% { translate: -8px 0; } 40%, 80% { translate: 8px 0; } }
 .gate-msg { min-height: 1.5em; margin: 14px 0 0; font-size: 14px; font-weight: 600; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
 .gate-msg.bad { color: #ff7a7a; }
-.gate-msg.ok { color: var(--yellow); }
+.gate-msg.ok { color: var(--accent); }
 
 /* ================= 16. Smaller screens ================= */
 
@@ -1217,10 +1283,10 @@ button { font: inherit; color: inherit; }
   /* contact icons sit at the bottom, with room for the pets below them */
   .socials { grid-area: socials; align-self: end; display: flex; justify-content: space-between; padding-bottom: 56px; }
   .socials a { display: grid; place-items: center; width: 36px; height: 36px; color: var(--dim); transition: color 0.15s; }
-  .socials a:hover { color: var(--yellow); }
+  .socials a:hover { color: var(--accent); }
   .socials svg { width: 20px; height: 20px; }
 
-  .controls { justify-content: space-between; gap: 8px; padding: 14px 0 6px; border-top: 2px solid #050505; }
+  .controls { justify-content: space-between; gap: 8px; padding: 14px 0 6px; border-top: 2px solid var(--key-edge); }
   .pets { position: relative; grid-area: controls; align-self: start; }
   .pet { bottom: -1px; }
   .pet.cat { left: 6px; }

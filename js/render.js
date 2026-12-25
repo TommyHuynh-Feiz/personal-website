@@ -166,7 +166,7 @@ const pages = {
         ${secHead('Projects', 'projects', 'All projects')}
         <div class="grid">${list(projects, (p) => projectCard(p))}</div>
       </section>` : ''}
-      <p class="tip">Tip: type a channel number on your keyboard to tune in</p>
+      <p class="tip">Tip: type a channel number on your keyboard to tune in. Click the cat for dark mode or the dog for light mode.</p>
     </div>`;
   },
 

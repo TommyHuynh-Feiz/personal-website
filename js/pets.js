@@ -1,10 +1,14 @@
-// Pixel the cat (yellow scarf) and Static the dog (red scarf) sit on top of the TV's button panel. Click one to say hi.
+// Pixel the cat (yellow scarf) and Static the dog (red scarf) sit on top of the TV's button panel. 
+// Clicking the cat turns on dark mode, clicking the dog turns on light mode.
 // Each sprite is a 16x16 grid: one letter per pixel, '.' is empty. Colors are in `colors`.
+
+import { setTheme, onTheme } from './theme.js';
 
 export const SPRITES = {
   cat: {
-    label: 'Pet Pixel the cat',
-    says: 'meow!',
+    theme: 'dark',
+    label: 'Pixel the cat: dark mode',
+    says: 'meow! dark mode',
     colors: { o: '#5d6375', f: '#1d1f27', w: '#f6f7fb', e: '#a8e84f', p: '#ff8da1', r: '#ffd200' },
     body: [
       '.o........o.....',
@@ -27,8 +31,9 @@ export const SPRITES = {
     eyes: [[3, 5], [8, 5]],
   },
   dog: {
-    label: 'Pet Static the dog',
-    says: 'woof!',
+    theme: 'light',
+    label: 'Static the dog: light mode',
+    says: 'woof! light mode',
     colors: { o: '#1b120c', f: '#f3f4f8', d: '#8c94a4', w: '#ffffff', e: '#1b120c', n: '#1b120c', t: '#ff6f86', b: '#e5191f' },
     body: [
       '.oo......oo.....',
@@ -87,9 +92,13 @@ export function mountPets(panel) {
     b.type = 'button';
     b.className = `pet ${name}`;
     b.setAttribute('aria-label', s.label);
-    b.innerHTML = `${sprite(s)}<span class="pet-say" aria-hidden="true">${s.says}</span>`;
+    b.innerHTML = `${sprite(s)}<span class="pet-say" aria-hidden="true"></span>`;
+    b.title = s.theme === 'dark' ? 'Dark mode' : 'Light mode';
+    onTheme((now) => b.setAttribute('aria-pressed', String(now === s.theme)));
     let timer;
     b.addEventListener('click', () => {
+      const changed = setTheme(s.theme);
+      b.querySelector('.pet-say').textContent = changed ? s.says : 'too dark in here!';
       b.classList.remove('talk');
       void b.offsetWidth; // restart the hop
       b.classList.add('talk');

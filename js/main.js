@@ -3,6 +3,7 @@ import { renderChannel, renderGate, renderSocials, player, pad, pathOf, pageInfo
 import * as music from './music.js';
 import { mountEmbers } from './embers.js';
 import { mountPets } from './pets.js';
+import { lockDark } from './theme.js';
 import { setupPhone } from './phone.js';
 import { mountGame } from './game.js';
 
@@ -183,6 +184,7 @@ function render(v, { animate = false } = {}) {
 
 // The question page on CH 67 gets the scary dark theme and the embers. The private room keeps the normal look.
 function setDark(on) {
+  lockDark(on);
   tv.classList.toggle('dark', on);
   if (on && !stopEmbers) stopEmbers = mountEmbers(embers);
   if (!on && stopEmbers) {
