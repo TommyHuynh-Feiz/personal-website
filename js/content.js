@@ -56,13 +56,17 @@ export const channels = [
       },
       {
         title: 'Moonlight Library',
-        text: 'A personal book library and reading tracker: sort books by want to buy, own, reading and completed, then rate and review the finished ones.',
-        tags: ['HTML', 'CSS', 'JavaScript'],
-        status: 'In progress',
+        text: 'My book library, online for anyone to browse: what I want, own, am reading and have finished, with ratings and reviews.',
+        tags: ['React', 'TypeScript', 'Vite'],
         points: [
-          'A shelf for each genre, plus a checklist.',
-          'Your own photos can be the book covers.',
-          'Everything is saved in the browser, so there is no account to make.',
+          'Started as one HTML file, then rebuilt in React and TypeScript.',
+          'Everyone sees the same shelves on any device. Only I can edit them, with a private key.',
+          'No database: the books are files on GitHub, saved through its API.',
+          'Search, sorting, a section for each genre, my own photos as covers, and a checklist.',
+        ],
+        links: [
+          { label: 'Open the library', href: 'https://tommyhuynh-feiz.github.io/moonlight-library/' },
+          { label: 'See the code', href: 'https://github.com/TommyHuynh-Feiz/moonlight-library' },
         ],
       },
     ],
