@@ -60,44 +60,73 @@
   --key-drop: rgba(0, 0, 0, 0.5);
 }
 
-/* light mode: a cream TV with a paper-white screen */
+/* light mode: a red TV with a sand-colored screen */
 :root[data-theme="light"] {
-  --red: #d0141a;
-  --red-hot: #e5191c;
-  --paper: #f6f2ea;
-  --card: #fffdf8;
-  --text: #171313;
-  --dim: #5a534c;
-  --accent: #b30e14;
-  --accent-2: #b30e14;
-  --chip: #171313;
-  --chip-text: #fff;
-  --line: rgba(23, 19, 19, 0.2);
-  --dots: rgba(23, 19, 19, 0.4);
-  --edge: #171313;
-  --drop: rgba(23, 19, 19, 0.2);
-  --focus: #171313;
-  --room: radial-gradient(ellipse at 50% 40%, #fffaf2 0%, #cfc6b8 90%);
-  --frame: linear-gradient(180deg, #f7f2ea 0%, #e9e2d6 45%, #d9d0c2 100%);
-  --frame-shine: #fff;
-  --frame-shade: rgba(80, 60, 40, 0.3);
-  --key: linear-gradient(180deg, #fffdf9, #e6dfd3);
-  --knob: radial-gradient(circle at 38% 32%, #fff, #d8cfc1 75%);
-  --key-text: #1d1918;
-  --key-dim: #655d54;
-  --key-hover: var(--red);
-  --key-edge: #a2988a;
-  --key-drop: rgba(80, 60, 40, 0.35);
+  --red: #c4151a;
+  --red-hot: #d8191d;
+  --paper: #dccba6;
+  --card: #ecdfc2;
+  --text: #1b1410;
+  --dim: #51453a;
+  --accent: #960b10;
+  --accent-2: #960b10;
+  --chip: #1b1410;
+  --chip-text: #f7ecd6;
+  --line: rgba(40, 24, 12, 0.26);
+  --dots: rgba(40, 24, 12, 0.45);
+  --edge: #1b1410;
+  --drop: rgba(60, 28, 10, 0.5);
+  --focus: #1b1410;
+  --room: radial-gradient(ellipse at 50% 40%, #a98a5c 0%, #5f4527 90%);
+  --frame: linear-gradient(180deg, #b91c20 0%, #98141a 45%, #740d12 100%);
+  --frame-shine: rgba(255, 214, 180, 0.45);
+  --frame-shade: rgba(40, 0, 0, 0.45);
+  --key: linear-gradient(180deg, #f2e4c6, #d6c298);
+  --knob: radial-gradient(circle at 38% 32%, #f7ebd2, #c9b385 75%);
+  --key-text: #1b1410;
+  --key-dim: #5e4d38;
+  --key-hover: #a50d12;
+  --key-edge: #4c070a;
+  --key-drop: rgba(40, 0, 0, 0.45);
 }
-/* the glass is clearer, so the white screen doesn't look dirty */
+/* on the red button panel, text is cream and the lit button is black */
+:root[data-theme="light"] .panel {
+  --red: #1b1410;
+  --text: #fbf0dc;
+  --dim: #f6d9c2;
+  --accent: var(--yellow);
+  --accent-2: var(--yellow);
+  --chip: #f2e4c6;
+  --chip-text: #1b1410;
+  --line: rgba(255, 226, 200, 0.32);
+  --focus: #fbf0dc;
+  color: var(--text);
+}
+:root[data-theme="light"] .brand-model { color: var(--yellow); }
+:root[data-theme="light"] .disc { --red: #d8191d; }
+:root[data-theme="light"] .music-btn.playing { color: #a50d12; } /* sits on a cream knob */
+:root[data-theme="light"] .tv.powered:not(.private) .ch-btn[aria-current="page"] { background: linear-gradient(180deg, #3a2c26, #140e0b); }
+:root[data-theme="light"] .tv.powered:not(.private) .ch-btn[aria-current="page"] .num { color: var(--yellow); }
+/* comic dots and a golden tint fade in toward two corners of the screen */
+:root[data-theme="light"] .picture { isolation: isolate; }
+:root[data-theme="light"] .picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(rgba(150, 40, 15, 0.3) 1.7px, transparent 2px) 0 0 / 12px 12px,
+    rgba(222, 150, 40, 0.3);
+  -webkit-mask-image: linear-gradient(38deg, #000 0%, transparent 34%, transparent 66%, #000 100%);
+  mask-image: linear-gradient(38deg, #000 0%, transparent 34%, transparent 66%, #000 100%);
+}
 :root[data-theme="light"] .glass {
   background:
-    radial-gradient(ellipse 75% 70% at 50% 50%, transparent 62%, rgba(60, 40, 20, 0.14) 100%),
-    linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 22%, transparent 40%);
-  box-shadow: inset 0 0 40px rgba(60, 40, 20, 0.16), inset 0 0 6px rgba(0, 0, 0, 0.5);
+    radial-gradient(ellipse 75% 70% at 50% 50%, transparent 60%, rgba(60, 30, 10, 0.22) 100%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 22%, transparent 40%);
+  box-shadow: inset 0 0 46px rgba(60, 30, 10, 0.28), inset 0 0 6px rgba(0, 0, 0, 0.6);
 }
-:root[data-theme="light"] .tv { box-shadow: 0 30px 80px rgba(80, 60, 40, 0.4), inset 0 1px 0 var(--frame-shine), inset 0 -3px 0 var(--frame-shade); }
-:root[data-theme="light"] .brand-name { text-shadow: 0 1px 0 #fff; }
 :root[data-theme="light"] .g-github { color: #fff; background: #181717; }
 :root[data-theme="light"] .screen.vhs :is(.sub, .lead) { color: var(--text); text-shadow: 0 0 6px var(--paper); }
 
