@@ -281,7 +281,7 @@ const pages = {
       media(a, '1', '🎤', a.name, `<p class="media-label">TOP 3 SONGS</p><ol class="songs">${list(a.songs, (s) => `<li>${s}</li>`)}</ol>`)
     ),
 
-  games: (ch) => mediaPage(ch, (g) => media(g, '2 / 3', '🎮', g.name, `<span class="level">${g.tag || `${g.hours} HRS`}</span>`)),
+  games: (ch) => mediaPage(ch, (g) => media(g, '2 / 3', '🎮', g.name, g.hours ? `<span class="level">${g.hours} HRS</span>` : '')),
 
   food: (ch) => mediaPage(ch, (f) => media(f, '1', '🍽️', f.name, stars(f.rating))),
 

@@ -299,8 +299,8 @@ export const privateRoom = {
       links: [{ label: 'STEAM', icon: 'steam', value: 'My profile: Feiz', href: 'https://steamcommunity.com/profiles/76561199156917467' }],
       items: [
         // hours = total playtime from your Steam library on Dec 29, 2026: every game with 15 hours or more
-        // (League and Valorant aren't on Steam: estimates). Use `tag` for a label instead of hours.
-        { name: 'Persona 4 Golden', img: 'img/persona-4-golden.jpg', tag: 'MY FAVORITE' },
+        // (League and Valorant aren't on Steam: estimates). Leave `hours` out to show no hours.
+        { name: 'Persona 4 Golden', img: 'img/persona-4-golden.jpg' },
         { name: 'League of Legends', img: 'img/league-of-legends.jpg', hours: '1000+' },
         { name: 'Counter-Strike 2', img: 'img/counter-strike-2.jpg', hours: 628.2 },
         { name: 'Valorant', img: 'img/valorant.jpg', hours: '500+' },
