@@ -288,8 +288,9 @@ export function mountVisualizer(canvas) {
     const bw = (w - gap * (bars - 1)) / bars;
     const maxH = h * 0.5;
     const grad = g.createLinearGradient(0, h, 0, h - maxH);
-    grad.addColorStop(0, 'rgba(229, 25, 28, 0.15)');
-    grad.addColorStop(1, 'rgba(229, 25, 28, 0.6)');
+    const color = document.documentElement.dataset.theme === 'light' ? '238, 140, 50' : '229, 25, 28'; // orange or red
+    grad.addColorStop(0, `rgba(${color}, 0.15)`);
+    grad.addColorStop(1, `rgba(${color}, 0.6)`);
 
     for (let i = 0; i < bars; i++) {
       // spread bars from bass (left) to the melody range (right), lifting the quieter right side

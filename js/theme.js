@@ -16,7 +16,7 @@ try {
 
 function apply() {
   root.dataset.theme = locked ? 'dark' : choice;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', root.dataset.theme === 'light' ? '#eda69c' : '#0b0b0b');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', root.dataset.theme === 'light' ? '#f5ba80' : '#0b0b0b');
   listeners.forEach((fn) => fn(root.dataset.theme));
 }
 

@@ -61,63 +61,63 @@
   --key-drop: rgba(0, 0, 0, 0.5);
 }
 
-/* light mode: a pastel coral TV with a cream screen, and brown instead of black */
+/* light mode: a pastel orange TV with a cream screen, and brown instead of black */
 :root[data-theme="light"] {
-  --red: #c4403d;
-  --red-hot: #c4403d;
+  --red: #b54a12;
+  --red-hot: #b54a12;
   --yellow: #f8dc86;
-  --stripe: #ee9f95;
+  --stripe: #f5b27a;
   --paper: #f0dfc3;
   --card: #f9edd7;
-  --text: #3a2520;
-  --dim: #67504a;
-  --accent: #a3302d;
-  --accent-2: #a3302d;
-  --chip: #4a302a;
+  --text: #3a271a;
+  --dim: #66503f;
+  --accent: #963e0c;
+  --accent-2: #963e0c;
+  --chip: #4a3222;
   --chip-text: #fdf1dc;
-  --line: rgba(90, 50, 40, 0.22);
-  --dots: rgba(90, 50, 40, 0.4);
-  --edge: #6b4a42;
-  --drop: rgba(228, 140, 128, 0.6);
-  --focus: #3a2520;
-  --room: radial-gradient(ellipse at 50% 40%, #fae5d2 0%, #e4bba6 90%);
-  --frame: linear-gradient(180deg, #f4b8ae 0%, #eda69c 45%, #e3948a 100%);
+  --line: rgba(95, 58, 30, 0.22);
+  --dots: rgba(95, 58, 30, 0.4);
+  --edge: #6e4e38;
+  --drop: rgba(238, 165, 100, 0.6);
+  --focus: #3a271a;
+  --room: radial-gradient(ellipse at 50% 40%, #fce9d0 0%, #ebc79f 90%);
+  --frame: linear-gradient(180deg, #facf9f 0%, #f5ba80 45%, #eda767 100%);
   --frame-shine: rgba(255, 244, 232, 0.8);
-  --frame-shade: rgba(140, 60, 50, 0.3);
+  --frame-shade: rgba(140, 80, 30, 0.3);
   --key: linear-gradient(180deg, #fff5e2, #f3e2c5);
   --knob: radial-gradient(circle at 38% 32%, #fff8ea, #efdcbd 75%);
-  --key-text: #3a2520;
-  --key-dim: #755a4e;
-  --key-hover: #a3302d;
-  --key-edge: #bf7068;
-  --key-drop: rgba(140, 60, 50, 0.3);
+  --key-text: #3a271a;
+  --key-dim: #745a47;
+  --key-hover: #963e0c;
+  --key-edge: #c4854f;
+  --key-drop: rgba(140, 80, 30, 0.3);
 }
-:root[data-theme="light"] .tv { box-shadow: 0 30px 80px rgba(140, 60, 50, 0.35), inset 0 1px 0 var(--frame-shine), inset 0 -3px 0 var(--frame-shade); }
-:root[data-theme="light"] .card:not(.full):hover { box-shadow: 8px 8px 0 #4a302a; }
-/* on the coral button panel */
+:root[data-theme="light"] .tv { box-shadow: 0 30px 80px rgba(140, 80, 30, 0.35), inset 0 1px 0 var(--frame-shine), inset 0 -3px 0 var(--frame-shade); }
+:root[data-theme="light"] .card:not(.full):hover { box-shadow: 8px 8px 0 #4a3222; }
+/* on the orange button panel */
 :root[data-theme="light"] .panel {
-  --dim: #56291f;
-  --accent: #85201d;
-  --accent-2: #85201d;
+  --dim: #54301a;
+  --accent: #7a3006;
+  --accent-2: #7a3006;
   --chip: #fdf1dc;
-  --chip-text: #3a2520;
-  --line: rgba(110, 40, 32, 0.28);
+  --chip-text: #3a271a;
+  --line: rgba(115, 62, 20, 0.28);
 }
-:root[data-theme="light"] .brand-model { color: #85201d; }
+:root[data-theme="light"] .brand-model { color: #7a3006; }
 :root[data-theme="light"] .brand-name { text-shadow: 0 1px 0 rgba(255, 244, 232, 0.6); }
-:root[data-theme="light"] .grille { background-image: radial-gradient(circle, #9c5148 1.6px, transparent 1.9px); }
-:root[data-theme="light"] .tv.powered .ch-btn[aria-current="page"] { background: linear-gradient(180deg, #ca4643, #b73835); }
+:root[data-theme="light"] .grille { background-image: radial-gradient(circle, #a0652f 1.6px, transparent 1.9px); }
+:root[data-theme="light"] .tv.powered .ch-btn[aria-current="page"] { background: linear-gradient(180deg, #bd5016, #a8430e); }
 :root[data-theme="light"] .tv.powered.private .ch-btn[aria-current="page"] { background: linear-gradient(180deg, #fce9a9, #f3d272); }
-:root[data-theme="light"] .ch-btn .led { background: #d9b3a4; }
-:root[data-theme="light"] .key.ok { background: linear-gradient(180deg, #ca4643, #b73835); }
-:root[data-theme="light"] .ch-display { background: #452b26; box-shadow: inset 0 2px 5px rgba(40, 15, 10, 0.6), 0 1px 0 var(--frame-shine); }
-:root[data-theme="light"] .tv.powered .ch-display { color: #ffbdb2; text-shadow: 0 0 6px rgba(255, 170, 155, 0.6); }
-:root[data-theme="light"] .pet-say { color: #fdf1dc; background: #4a302a; }
+:root[data-theme="light"] .ch-btn .led { background: #ddbf9f; }
+:root[data-theme="light"] .key.ok { background: linear-gradient(180deg, #bd5016, #a8430e); }
+:root[data-theme="light"] .ch-display { background: #452d1f; box-shadow: inset 0 2px 5px rgba(40, 15, 10, 0.6), 0 1px 0 var(--frame-shine); }
+:root[data-theme="light"] .tv.powered .ch-display { color: #ffd2a1; text-shadow: 0 0 6px rgba(255, 185, 110, 0.6); }
+:root[data-theme="light"] .pet-say { color: #fdf1dc; background: #4a3222; }
 /* the screen */
-:root[data-theme="light"] .screen-rim { background: #4a302a; box-shadow: inset 0 2px 8px rgba(40, 15, 10, 0.6), 0 1px 0 var(--frame-shine); }
-:root[data-theme="light"] .screen { background: #2e1c18; }
-:root[data-theme="light"] .picture::before { background-image: radial-gradient(rgba(180, 70, 58, 0.35) 1.4px, transparent 1.7px); }
-/* pink dots and a peach tint fade in toward two corners */
+:root[data-theme="light"] .screen-rim { background: #4a3222; box-shadow: inset 0 2px 8px rgba(40, 15, 10, 0.6), 0 1px 0 var(--frame-shine); }
+:root[data-theme="light"] .screen { background: #2e1e14; }
+:root[data-theme="light"] .picture::before { background-image: radial-gradient(rgba(190, 95, 25, 0.35) 1.4px, transparent 1.7px); }
+/* orange dots and a warm tint fade in toward two corners */
 :root[data-theme="light"] .picture { isolation: isolate; }
 :root[data-theme="light"] .picture::after {
   content: "";
@@ -126,16 +126,16 @@
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(rgba(232, 130, 116, 0.42) 1.7px, transparent 2px) 0 0 / 12px 12px,
-    rgba(250, 200, 170, 0.45);
+    radial-gradient(rgba(238, 150, 70, 0.42) 1.7px, transparent 2px) 0 0 / 12px 12px,
+    rgba(252, 210, 155, 0.45);
   -webkit-mask-image: linear-gradient(38deg, #000 0%, transparent 34%, transparent 66%, #000 100%);
   mask-image: linear-gradient(38deg, #000 0%, transparent 34%, transparent 66%, #000 100%);
 }
 :root[data-theme="light"] .glass {
   background:
-    radial-gradient(ellipse 75% 70% at 50% 50%, transparent 62%, rgba(150, 80, 60, 0.12) 100%),
+    radial-gradient(ellipse 75% 70% at 50% 50%, transparent 62%, rgba(150, 90, 45, 0.12) 100%),
     linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 22%, transparent 40%);
-  box-shadow: inset 0 0 40px rgba(150, 80, 60, 0.18), inset 0 0 5px rgba(60, 25, 18, 0.5);
+  box-shadow: inset 0 0 40px rgba(150, 90, 45, 0.18), inset 0 0 5px rgba(60, 25, 18, 0.5);
 }
 /* section labels: pastel with brown text */
 :root[data-theme="light"] :is(.section-h, .box-h, .level) { color: var(--text); background: var(--stripe); }
