@@ -296,7 +296,7 @@ export const privateRoom = {
       type: 'games',
       title: 'Games',
       subtitle: 'My favorite games and how many hours I put into each.',
-      links: [{ label: 'STEAM', icon: 'steam', value: 'My profile: Feiz', href: 'https://steamcommunity.com/profiles/76561199156917467' }],
+      links: [{ label: 'STEAM', icon: 'steam', value: 'Feiz', href: 'https://steamcommunity.com/profiles/76561199156917467' }],
       items: [
         // hours = total playtime from your Steam library on Dec 29, 2026: every game with 15 hours or more
         // (League and Valorant aren't on Steam: estimates). Leave `hours` out to show no hours.
