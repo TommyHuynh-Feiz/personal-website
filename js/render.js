@@ -70,12 +70,17 @@ const media = (it, ratio, icon, heading, body) => `
     <div class="media-body"><h3>${heading}</h3>${body}</div>
   </div>`;
 
+const mediaGrid = (ch, items, card) => `<div class="grid media-grid ${ch.type}">${list(items, card)}</div>`;
+
 const mediaPage = (ch, card) => `
   <div class="page">
     ${head(ch)}
-    ${ch.links?.length ? linkRows(ch.links) : ''}
-    <div class="grid media-grid ${ch.type}">${list(ch.items, card)}</div>
+    ${mediaGrid(ch, ch.items, card)}
   </div>`;
+
+// 53 / 60 -> 53 MIN, 13.1 -> 13.1 HRS, '500+' -> 500+ HRS
+const playtime = (h) => (h < 1 ? `${Math.round(h * 60)} MIN` : `${h} HRS`);
+const gameCard = (g) => media(g, '2 / 3', '🎮', g.name, g.hours ? `<span class="level">${playtime(g.hours)}</span>` : '');
 
 const stars = (n) => {
   const r = Math.max(0, Math.min(10, Math.round(Number(n) || 0)));
@@ -281,7 +286,18 @@ const pages = {
       media(a, '1', '🎤', a.name, `<p class="media-label">TOP 3 SONGS</p><ol class="songs">${list(a.songs, (s) => `<li>${s}</li>`)}</ol>`)
     ),
 
-  games: (ch) => mediaPage(ch, (g) => media(g, '2 / 3', '🎮', g.name, g.hours ? `<span class="level">${g.hours} HRS</span>` : '')),
+  // games without hours sit in their own section at the bottom
+  games: (ch) => {
+    const played = ch.items.filter((g) => g.hours);
+    const rest = ch.items.filter((g) => !g.hours);
+    return `
+    <div class="page">
+      ${head(ch)}
+      ${linkRows(ch.links)}
+      ${mediaGrid(ch, played, gameCard)}
+      ${rest.length ? `<h2 class="section-h">NO PLAYTIME</h2>${mediaGrid(ch, rest, gameCard)}` : ''}
+    </div>`;
+  },
 
   food: (ch) => mediaPage(ch, (f) => media(f, '1', '🍽️', f.name, stars(f.rating))),
 

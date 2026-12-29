@@ -1035,6 +1035,12 @@ button { font: inherit; color: inherit; }
 .media-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
 .card.media { padding: 0; overflow: hidden; }
 .card.media h3 { font-size: 28px; }
+/* the Games list is long, so its cards are smaller */
+.media-grid.games { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+.games .card.media h3 { font-size: 24px; }
+.games .level { font-size: 22px; }
+.games + .section-h { margin-top: 56px; }
+.section-h + .games { margin-top: 20px; }
 .media-img {
   position: relative;
   aspect-ratio: var(--ratio, 1);
