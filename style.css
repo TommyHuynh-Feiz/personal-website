@@ -854,7 +854,7 @@ button { font: inherit; color: inherit; }
 .g-dots { flex: 1; min-width: 20px; border-bottom: 2px dotted var(--dots); transform: translateY(5px); }
 .g-value { font-size: clamp(14px, 1.6vw, 18px); overflow-wrap: anywhere; }
 
-/* platform logos on the Contact page */
+/* platform logos (About Me and Games) */
 .g-icon {
   flex: none;
   display: grid;
@@ -873,6 +873,8 @@ button { font: inherit; color: inherit; }
 .g-facebook { border-radius: 50%; background: #1877f2; }
 .g-facebook svg { width: 22px; height: 22px; translate: 1px 1px; }
 .g-instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+.g-steam { background: #171a21; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35), 3px 3px 0 rgba(0, 0, 0, 0.5); }
+.g-steam svg { width: 26px; height: 26px; }
 
 /* About Site */
 .about .guide, .me .guide { margin-top: 10px; }
@@ -1386,6 +1388,10 @@ button { font: inherit; color: inherit; }
   .log li { grid-template-columns: 1fr; gap: 2px; }
   .player { gap: 14px; padding: 16px; }
   .disc { width: 72px; }
+  .media-grid.games { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .games .media-body { padding: 10px 12px 14px; }
+  .games .card.media h3 { font-size: 20px; overflow-wrap: anywhere; }
+  .games .level { padding: 2px 8px 0; font-size: 18px; }
 
   /* CH 67: fewer things floating around, darker shade */
   .void-shade { background: linear-gradient(90deg, rgba(3, 2, 2, 0.9) 0%, rgba(3, 2, 2, 0.72) 65%, rgba(3, 2, 2, 0.35) 100%); }

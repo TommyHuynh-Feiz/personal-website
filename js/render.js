@@ -73,7 +73,8 @@ const media = (it, ratio, icon, heading, body) => `
 const mediaPage = (ch, card) => `
   <div class="page">
     ${head(ch)}
-    <div class="grid media-grid">${list(ch.items, card)}</div>
+    ${ch.links?.length ? linkRows(ch.links) : ''}
+    <div class="grid media-grid ${ch.type}">${list(ch.items, card)}</div>
   </div>`;
 
 const stars = (n) => {
@@ -108,6 +109,18 @@ const guideRow = (tag, attrs, label, value, icon = '') => `
   <${tag} class="guide-row" ${attrs}>
     ${icon}<span class="g-label">${label}</span><span class="g-dots"></span><span class="g-value">${value}</span>
   </${tag}>`;
+
+// rows of links to other websites, with a logo (About Me, Games)
+const linkRows = (links) => `
+  <div class="guide">${list(links, (l) =>
+    guideRow(
+      'a',
+      `href="${esc(l.href)}"${ext(l.href)}`,
+      l.label,
+      l.value,
+      LOGO[l.icon] ? `<span class="g-icon g-${l.icon}">${LOGO[l.icon]}</span>` : ''
+    )
+  )}</div>`;
 
 /* ================= Home ================= */
 
@@ -210,15 +223,7 @@ const pages = {
       ${list(ch.intro, (t) => `<p class="lead">${t}</p>`)}
       <h2 class="section-h">CONTACT</h2>
       <p class="note">${ch.contactNote}</p>
-      <div class="guide">${list(ch.links, (l) =>
-        guideRow(
-          'a',
-          `href="${esc(l.href)}"${ext(l.href)}`,
-          l.label,
-          l.value,
-          LOGO[l.icon] ? `<span class="g-icon g-${l.icon}">${LOGO[l.icon]}</span>` : ''
-        )
-      )}</div>
+      ${linkRows(ch.links)}
       <h2 class="section-h">WHAT I'M DOING NOW</h2>
       ${nowList(channel('home').now)}
       <h2 class="section-h">TOOLS</h2>
@@ -276,7 +281,7 @@ const pages = {
       media(a, '1', '🎤', a.name, `<p class="media-label">TOP 3 SONGS</p><ol class="songs">${list(a.songs, (s) => `<li>${s}</li>`)}</ol>`)
     ),
 
-  games: (ch) => mediaPage(ch, (g) => media(g, '2 / 3', '🎮', g.name, `<span class="level">${g.hours} HRS</span>`)),
+  games: (ch) => mediaPage(ch, (g) => media(g, '2 / 3', '🎮', g.name, `<span class="level">${g.tag || `${g.hours} HRS`}</span>`)),
 
   food: (ch) => mediaPage(ch, (f) => media(f, '1', '🍽️', f.name, stars(f.rating))),
 

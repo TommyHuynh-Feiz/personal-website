@@ -8,7 +8,7 @@ export const ICON = {
   pause: '<svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',
 };
 
-// Platform logos for the Contact page (white marks on brand-colored badges).
+// Platform logos for About Me and Games (white marks on brand-colored badges).
 export const LOGO = {
   email:
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg>',
@@ -20,4 +20,6 @@ export const LOGO = {
     '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 22v-8.1h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.5 1.6-1.5h1.7V4.3c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.4H7.8v3.2h2.7V22z"/></svg>',
   instagram:
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/></svg>',
+  steam:
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m2.5 12.6 5.6 2.6M11.2 13l2.4-1.9" stroke-width="3.6" stroke-linecap="round"/><circle cx="15.8" cy="8.6" r="4.4" stroke-width="2"/><circle cx="15.8" cy="8.6" r="1.9" fill="currentColor" stroke="none"/><circle cx="8.8" cy="15.8" r="3" stroke-width="1.8" fill="#171a21"/></svg>',
 };
